@@ -1803,6 +1803,92 @@
     }
     .pj-outcome-desc { color: var(--text-secondary); line-height: 1.4; }
 
+
+    /* ── Status badges (added: repo-synced project status) ── */
+    .pj-status {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-mono); font-size: 9px; letter-spacing: .08em;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 99px;
+      border: 1px solid currentColor; flex-shrink: 0; white-space: nowrap;
+    }
+    .pj-status::before { content:''; width:5px; height:5px; border-radius:50%; background: currentColor; }
+    .pj-status--active   { color:#10B981; background: rgba(16,185,129,.08); }
+    .pj-status--active::before { animation: pjPulse 1.8s ease-in-out infinite; }
+    .pj-status--done     { color:#4A7CF7; background: rgba(74,124,247,.08); }
+    .pj-status--research { color:#8B5CF6; background: rgba(139,92,246,.08); }
+    .pj-status--proto    { color:#F59E0B; background: rgba(245,158,11,.08); }
+    @keyframes pjPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.75)} }
+    .pj-norepo {
+      display:inline-flex; align-items:center; gap:5px;
+      font-family: var(--font-mono); font-size: 10px;
+      padding: 5px 12px; border-radius: 99px;
+      border: 1px dashed var(--border-subtle);
+      color: var(--text-tertiary, var(--text-secondary)); opacity:.75;
+      flex-shrink:0; white-space:nowrap;
+    }
+    @media(max-width:768px){ .pj-norepo { display:none; } }
+    .pj-visual--static { padding: var(--space-5); align-items: center; justify-content: center; }
+    .pj-visual--static svg { width: 100%; height: auto; max-height: 400px; display:block; }
+
+
+
+    /* ── Grouped skills strip ── */
+    .skills-group { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: var(--space-4);
+                    padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+    .skills-group:last-of-type { border-bottom: none; }
+    .skills-group__label { font-family: var(--font-mono); font-size: 10px; letter-spacing:.08em;
+                           text-transform: uppercase; color: var(--text-secondary); padding-top: 4px; }
+    .skills-group__tags { display:flex; flex-wrap: wrap; gap: 6px; }
+    .stag--repo { position: relative; }
+    .stag--repo::after { content:'\2022'; margin-left:5px; color:#10B981; font-size: 13px; line-height:0; vertical-align: middle; }
+    .skills-note { font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary);
+                   opacity:.75; margin-top: var(--space-4); }
+    .skills-note b { color:#10B981; font-weight:400; }
+    @media(max-width:768px){ .skills-group { grid-template-columns: 1fr; gap: var(--space-2); } }
+
+    /* ── GitHub activity strip (self-hosted SVGs from the profile repo) ── */
+    .gh-strip { margin-top: var(--space-10); }
+    .gh-strip__head {
+      display:flex; align-items:baseline; gap: var(--space-3);
+      font-family: var(--font-mono); font-size: 10px; letter-spacing:.1em;
+      text-transform: uppercase; color: var(--text-secondary);
+      margin-bottom: var(--space-4);
+    }
+    .gh-strip__head a { color: var(--accent-blue, #4A7CF7); text-decoration: none; }
+    .gh-strip__head a:hover { text-decoration: underline; }
+    .gh-strip__grid {
+      display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.35fr);
+      gap: var(--space-5); align-items: center;
+    }
+    .gh-strip__grid img {
+      width: 100%; height: auto; display: block; border-radius: 4px;
+      border: 1px solid var(--border-subtle); background: var(--bg-elevated);
+    }
+    @media(max-width: 768px){ .gh-strip__grid { grid-template-columns: 1fr; } }
+
+    /* ── Experimental / Lab section ── */
+    .lab-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-5); margin-top: var(--space-8);
+    }
+    .lab-card {
+      border: 1px dashed var(--border-subtle); border-radius: 4px;
+      background: var(--bg-elevated); padding: var(--space-5);
+      position: relative; transition: border-color .25s, transform .25s;
+    }
+    .lab-card:hover { border-color: rgba(139,92,246,.5); transform: translateY(-2px); }
+    .lab-card__tag {
+      font-family: var(--font-mono); font-size: 9px; letter-spacing:.1em;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 3px;
+      border: 1px solid currentColor;
+    }
+    .lab-card__tag--soon { color:#F59E0B; }
+    .lab-card__tag--rip  { color:#8B5CF6; }
+    .lab-card__tag--exp  { color:#00C4FF; }
+    .lab-card__title { display:block; font-family: var(--font-display, inherit); font-size: 17px; font-weight:600; margin: var(--space-3) 0 var(--space-2); color: var(--text-primary); }
+    .lab-card__text { font-size: 13.5px; line-height:1.6; color: var(--text-secondary); }
+    .lab-card__meta { margin-top: var(--space-4); font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); opacity:.7; }
+
     /* Right: canvas animation */
     .pj-visual {
       background: var(--bg-void);
@@ -3832,13 +3918,42 @@
 
         <!-- Compact skills strip -->
         <div class="skills-strip reveal reveal-d3" style="border-top:1px solid var(--border-subtle);margin-top:var(--space-12);padding-top:var(--space-8);padding-bottom:0">
-          <span class="skills-strip__label">Full toolbox &mdash; 60+ skills</span>
-          <div class="skills-strip__track">
-            <span class="stag stag--hot">Vivado ML</span><span class="stag stag--hot">SystemVerilog</span><span class="stag stag--hot">Vitis HLS</span><span class="stag stag--hot">PyTorch</span><span class="stag stag--hot">C / C++</span><span class="stag stag--hot">CUDA</span><span class="stag stag--hot">FreeRTOS</span><span class="stag stag--hot">Embedded Linux</span>
-            <span class="stag">Zynq UltraScale+</span><span class="stag">VCK190</span><span class="stag">Spartan-6</span><span class="stag">Kria SOM</span><span class="stag">SAKURA</span><span class="stag">Jetson Nano</span><span class="stag">STM32</span><span class="stag">ESP32</span><span class="stag">Raspberry Pi</span>
-            <span class="stag">TensorFlow</span><span class="stag">Keras</span><span class="stag">Scikit-learn</span><span class="stag">XGBoost</span><span class="stag">CNNs / GNNs</span><span class="stag">BERT</span><span class="stag">Autoencoders</span>
-            <span class="stag">PCIe</span><span class="stag">AXI-4</span><span class="stag">PetaLinux</span><span class="stag">TCL</span><span class="stag">Python</span><span class="stag">MATLAB</span><span class="stag">OpenCL</span><span class="stag">LabVIEW</span>
+          <span class="skills-strip__label" data-i18n-de="Vollst&auml;ndiger Werkzeugkasten">Full toolbox</span>
+          <div class="skills-strip__groups">
+            <div class="skills-group">
+              <span class="skills-group__label" data-i18n-de="Sprachen">Languages</span>
+              <div class="skills-group__tags"><span class="stag stag--repo">SystemVerilog</span><span class="stag stag--repo">VHDL</span><span class="stag stag--repo">Verilog</span><span class="stag stag--repo">C</span><span class="stag">C++</span><span class="stag stag--repo">Python</span><span class="stag stag--repo">RISC-V asm</span><span class="stag">TCL</span><span class="stag">MATLAB</span></div>
+            </div>
+            <div class="skills-group">
+              <span class="skills-group__label" data-i18n-de="FPGA &amp; RTL">FPGA &amp; RTL</span>
+              <div class="skills-group__tags"><span class="stag stag--repo">Verilator</span><span class="stag stag--repo">GTKWave</span><span class="stag">Vivado ML</span><span class="stag">Vitis HLS</span><span class="stag stag--repo">AHB-Lite</span><span class="stag">AXI-4</span><span class="stag">PCIe</span><span class="stag stag--repo">Spartan-6</span><span class="stag">Zynq UltraScale+</span><span class="stag">VCK190</span><span class="stag">Kria SOM</span></div>
+            </div>
+            <div class="skills-group">
+              <span class="skills-group__label" data-i18n-de="Verifikation &amp; Test">Verification &amp; Test</span>
+              <div class="skills-group__tags"><span class="stag stag--repo">Lockstep / differential</span><span class="stag stag--repo">VHDL testbenches</span><span class="stag stag--repo">Unity</span><span class="stag stag--repo">pytest</span><span class="stag stag--repo">PODEM</span><span class="stag stag--repo">SAT / UNSAT</span><span class="stag stag--repo">ISCAS-85</span></div>
+            </div>
+            <div class="skills-group">
+              <span class="skills-group__label" data-i18n-de="Embedded">Embedded</span>
+              <div class="skills-group__tags"><span class="stag stag--repo">Bare-metal firmware</span><span class="stag stag--repo">Linker scripts</span><span class="stag stag--repo">UART / GPIO / PWM</span><span class="stag">FreeRTOS</span><span class="stag">Embedded Linux</span><span class="stag">PetaLinux</span><span class="stag">STM32</span><span class="stag">ESP32</span><span class="stag stag--repo">Raspberry Pi</span><span class="stag stag--repo">Jetson Nano</span></div>
+            </div>
+            <div class="skills-group">
+              <span class="skills-group__label" data-i18n-de="Hardware-Sicherheit">Hardware Security</span>
+              <div class="skills-group__tags"><span class="stag stag--repo">TVLA</span><span class="stag stag--repo">CPA</span><span class="stag stag--repo">Leakage modelling</span><span class="stag stag--repo">AES-128</span><span class="stag">Power analysis</span><span class="stag">SAKURA</span></div>
+            </div>
+            <div class="skills-group">
+              <span class="skills-group__label" data-i18n-de="KI / ML">AI / ML</span>
+              <div class="skills-group__tags"><span class="stag stag--repo">PyTorch</span><span class="stag stag--repo">TensorFlow</span><span class="stag">Keras</span><span class="stag stag--repo">Grad-CAM</span><span class="stag stag--repo">CNNs</span><span class="stag">Quantization</span><span class="stag">TinyML</span><span class="stag">Scikit-learn</span><span class="stag">XGBoost</span><span class="stag">BERT</span><span class="stag">Autoencoders</span><span class="stag">CUDA</span></div>
+            </div>
+            <div class="skills-group">
+              <span class="skills-group__label" data-i18n-de="Web &amp; Backend">Web &amp; Backend</span>
+              <div class="skills-group__tags"><span class="stag stag--repo">Flask</span><span class="stag stag--repo">SQLite</span><span class="stag stag--repo">Leaflet</span><span class="stag stag--repo">Service workers / PWA</span><span class="stag stag--repo">Vanilla JS</span></div>
+            </div>
+            <div class="skills-group">
+              <span class="skills-group__label" data-i18n-de="Werkzeuge &amp; DevOps">Tooling &amp; DevOps</span>
+              <div class="skills-group__tags"><span class="stag stag--repo">Git</span><span class="stag stag--repo">GitHub Actions</span><span class="stag stag--repo">Docker</span><span class="stag stag--repo">Make</span><span class="stag stag--repo">Linux</span><span class="stag">OpenCL</span><span class="stag">LabVIEW</span></div>
+            </div>
           </div>
+          <p class="skills-note" data-i18n-de="<b>&bull;</b> markiert Technologien, die in einem &ouml;ffentlichen Repository nachweisbar sind. Der Rest stammt aus beruflicher Arbeit bei AMD, DRDO und Nirma, wo der Code nicht mir geh&ouml;rt."><b>&bull;</b> marks technologies demonstrated in a public repository. The rest come from professional work at AMD, DRDO and Nirma, where the code isn&apos;t mine to publish.</p>
         </div>
 
         <!-- ════ SKILL ECOSYSTEM — Soft Skills & Leadership only (Technical branches removed: redundant with the 4 pillars above) ════ -->
@@ -3902,7 +4017,7 @@
             <span class="journey-stat__sub">B.Tech 2016 &rarr; TU Chemnitz 2026</span>
           </div>
           <div class="journey-stat">
-            <span class="journey-stat__num">40+</span>
+            <span class="journey-stat__num">21</span>
             <span class="journey-stat__label" data-i18n-de="Abgeschlossene Projekte">Projects Completed</span>
             <span class="journey-stat__sub" data-i18n-de="DRDO &middot; AMD &middot; Nirma &middot; Eigene Forschung">DRDO &middot; AMD &middot; Nirma &middot; Personal research</span>
           </div>
@@ -3921,23 +4036,24 @@
         <!-- Project Cards -->
         <div class="proj-journal">
 
-          <!-- ── Project 1: ARM Softcore ── -->
-          <div class="pj-card reveal" id="pj1" tabindex="0" role="button" aria-expanded="false"
-               style="--pj-color:#4A7CF7;--pj-bg:rgba(74,124,247,.07)">
+          <!-- ── Project 01: rvleak &mdash; Side-Channel Leakage Attribution ── -->
+          <div class="pj-card reveal" id="pjRvleak" tabindex="0" role="button" aria-expanded="false"
+               style="--pj-color:#8B5CF6;--pj-bg:rgba(139,92,246,.07)">
             <div class="pj-header">
               <span class="pj-num">01</span>
               <div class="pj-header-mid">
                 <div class="pj-title-row">
-                  <span class="pj-htitle">ARM Cortex-M0/M4 Softcore on FPGA</span>
-                  <span class="pj-badge">FPGA &middot; RTL</span>
+                  <span class="pj-htitle">rvleak &mdash; Side-Channel Leakage Attribution</span>
+                  <span class="pj-badge">Hardware Security</span>
+                  <span class="pj-status pj-status--research" data-i18n-de="Forschung">Research</span>
                 </div>
                 <div class="pj-meta-row">
-                  <span class="pj-cat">Spartan-6 &middot; FreeRTOS &middot; MATLAB</span>
-                  <span class="pj-year">2022</span>
-                  <span class="pj-metric-pill">20% latency reduction</span>
+                  <span class="pj-cat">RV32IM simulator &middot; TVLA &middot; CPA</span>
+                  <span class="pj-year">2026</span>
+                  <span class="pj-metric-pill">leak located to the instruction</span>
                 </div>
               </div>
-              <a href="https://github.com/Urvish-Kosta" target="_blank" rel="noopener" class="pj-gh" onclick="event.stopPropagation()">
+              <a href="https://github.com/Urvish-Kosta/rvleak" target="_blank" rel="noopener" class="pj-gh" onclick="event.stopPropagation()">
                 GitHub <svg viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
               </a>
               <div class="pj-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
@@ -3948,26 +4064,290 @@
                   <div class="pj-story">
                     <div class="pj-story-block">
                       <span class="pj-story-label" data-i18n-de="&#9888; Die Herausforderung">&#9888; The Challenge</span>
-                      <p class="pj-story-text" data-i18n-de="Die Implementierung eines voll funktionsf&auml;higen ARM-Prozessors &lt;strong&gt;rein in Hardware-Logik&lt;/strong&gt; auf einem FPGA ist keine triviale Aufgabe &mdash; jede Instruktion, jedes Registerfile, jede ALU-Operation und jede Speicherschnittstelle muss in RTL beschrieben werden. Das Ziel war nicht nur, ihn zu portieren, sondern ihn &lt;strong&gt;echte Software schnell genug f&uuml;r den praktischen Einsatz&lt;/strong&gt; ausf&uuml;hren zu lassen.">
-                        Implementing a fully functional ARM processor <strong>purely in hardware logic</strong> on an FPGA is a non-trivial task &mdash; every instruction, register file, ALU operation, and memory interface must be described in RTL. The goal was not just to port it, but to make it run <strong>real software fast enough to be practical</strong>.
+                      <p class="pj-story-text" data-i18n-de="Seitenkanal-Gegenma&szlig;nahmen werden in Software geschrieben, aber von Hardware gebrochen. Die Bewertung erfordert normalerweise ein Board, einen Tastkopf und ein Oszilloskop &mdash; und selbst dann sagt eine aufgezeichnete Spur, &lt;strong&gt;wann&lt;/strong&gt; ein Leck auftrat, nicht &lt;strong&gt;welche Instruktion&lt;/strong&gt; es verursacht hat. Die Zuordnung eines Ausschlags zu einer Codezeile ist manuelle, fehleranf&auml;llige Arbeit.">
+                        Side-channel countermeasures are written in software but broken by hardware. Evaluating them normally needs a board, a probe and an oscilloscope &mdash; and even then a captured trace tells you <strong>when</strong> a leak happened, not <strong>which instruction</strong> caused it. Mapping a spike back to a line of code is manual, error-prone work.
                       </p>
                     </div>
                     <div class="pj-story-block">
                       <span class="pj-story-label" data-i18n-de="&#128295; Was ich gebaut habe">&#128295; What I Built</span>
-                      <p class="pj-story-text" data-i18n-de="Den ARM-Cortex-M0-Softcore auf das Spartan-6-FPGA portiert, die volle Funktionalit&auml;t des Befehlssatzes validiert und dann weiter vorangetrieben &mdash; ein &lt;strong&gt;Echtzeit-Snake-Spiel&lt;/strong&gt; auf dem M0-P gebaut und ausgef&uuml;hrt, um zu zeigen, dass ein Softprozessor auf FPGA interaktive, latenzkritische Anwendungen bew&auml;ltigen kann. Eine &lt;strong&gt;FreeRTOS-Task-Management-Schicht&lt;/strong&gt; hinzugef&uuml;gt, die 1.000+ gleichzeitige Operationen ohne Leistungseinbu&szlig;en ausf&uuml;hren kann.">
-                        Ported the ARM Cortex-M0 soft core onto the Spartan-6 FPGA, validated full instruction-set functionality, then pushed it further &mdash; built and ran a <strong>real-time snake game</strong> on the M0-P, demonstrating that a soft processor on FPGA can handle interactive latency-sensitive applications. Added a <strong>FreeRTOS task management layer</strong> capable of running 1,000+ concurrent operations without degradation.
+                      <p class="pj-story-text" data-i18n-de="Einen zyklengenauen RV32IM-Simulator gebaut, der eine Aktivit&auml;tsspur pro Zyklus &lt;strong&gt;zusammen mit einer exakten Zyklus-zu-Instruktion-Zuordnung&lt;/strong&gt; ausgibt, und darauf die statistische Auswertung gesetzt &mdash; Welch-TVLA zur Leckerkennung und CPA zur Schl&uuml;sselwiederherstellung. Da die Zuordnung im Simulator kostenlos ist, wird jedes erkannte Leck mit Programmz&auml;hler und disassemblierter Instruktion gemeldet. Mit Docker-Image, Reproduktionsskript und drei lauff&auml;higen Beispielen.">
+                        Built a cycle-level RV32IM simulator that emits a per-cycle activity trace <strong>together with an exact cycle-to-instruction mapping</strong>, then layered the statistical machinery on top &mdash; Welch TVLA for leak detection and CPA for key recovery. Because the mapping is free inside a simulator, every detected leak is reported with the program counter and the disassembled instruction responsible. Ships with a Docker image, a reproduction script and three runnable end-to-end examples.
                       </p>
                     </div>
                     <div class="pj-outcome">
                       <span class="pj-outcome-label" data-i18n-de="&#128200; Gemessene Ergebnisse">&#128200; Measured Outcomes</span>
                       <div class="pj-outcome-items">
                         <div class="pj-outcome-item">
-                          <span class="pj-outcome-val">20%</span>
-                          <span class="pj-outcome-desc" data-i18n-de="Latenzreduzierung gegen&uuml;ber Referenzimplementierung">latency reduction vs reference implementation</span>
+                          <span class="pj-outcome-val">0</span>
+                          <span class="pj-outcome-desc" data-i18n-de="Hardware erforderlich &mdash; Boards, Tastk&ouml;pfe und Oszilloskope durch ein Modell ersetzt">hardware required &mdash; boards, probes and scopes replaced by a model</span>
                         </div>
                         <div class="pj-outcome-item">
-                          <span class="pj-outcome-val">1000+</span>
-                          <span class="pj-outcome-desc" data-i18n-de="gleichzeitige RTOS-Tasks ohne Leistungseinbu&szlig;en">simultaneous RTOS tasks without performance degradation</span>
+                          <span class="pj-outcome-val">163.2</span>
+                          <span class="pj-outcome-desc" data-i18n-de="Spitzen-|t| bei einem memcmp mit fr&uuml;hem Abbruch, zur&uuml;ckgef&uuml;hrt auf ein einzelnes &lt;code&gt;lbu&lt;/code&gt;">peak |t| on an early-exit memcmp, attributed to a single <code>lbu</code></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pj-decision">
+                      <div class="pj-decision-chrome">
+                        <span class="code-dot" style="background:#F87171"></span>
+                        <span class="code-dot" style="background:#FBBF24"></span>
+                        <span class="code-dot" style="background:#34D399"></span>
+                        <span class="code-viewer__file">decision.log &mdash; rvleak</span>
+                      </div>
+                      <span class="pj-decision-label" data-i18n-de="&#9878; Design-Entscheidung">&#9878; Design Decision</span>
+                      <p class="pj-decision-text" data-i18n-de="Bestehende Werkzeuge teilen sich sauber in zwei Lager: Aufzeichnungswerkzeuge, die Spuren ohne Zuordnung erzeugen, und Analysebibliotheken, die fremde Spuren verarbeiten. Statt eine dritte Analysebibliothek hinzuzuf&uuml;gen, wurden Spur-&lt;em&gt;Erzeuger&lt;/em&gt; und Analyse als eine Pipeline gebaut &mdash; nur deshalb &uuml;berlebt die Zyklus&#8594;Instruktions-Zuordnung bis in den Bericht.">Existing tools split cleanly into two camps: capture tools that produce traces without attribution, and analysis libraries that consume traces someone else produced. Rather than adding a third analysis library, the trace <em>generator</em> and the analysis were built as one pipeline &mdash; which is the only reason the cycle&#8594;instruction mapping survives all the way to the report.</p>
+                    </div>
+                    <div class="pj-repro"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.2"/></svg><span data-i18n-de="&lt;strong&gt;Reproduzierbarkeit:&lt;/strong&gt; Leckage wird &lt;em&gt;modelliert&lt;/em&gt;, nicht auf Silizium gemessen. Die Ergebnisse identifizieren softwaresichtbare Lecks unter dem angegebenen Mikroarchitekturmodell; sie ersetzen keine physische Bewertung eines konkreten Chips."><strong>Reproducibility:</strong> Leakage is <em>modelled</em>, not measured on silicon. Findings identify software-visible leaks under the stated microarchitectural model; they are not a substitute for a physical evaluation of a specific chip.</span></div>
+                    <div class="pj-tags-row">
+                      <span class="pj-tag">Python</span><span class="pj-tag">RV32IM</span><span class="pj-tag">TVLA</span><span class="pj-tag">CPA</span><span class="pj-tag">Side-Channel</span><span class="pj-tag">Docker</span><span class="pj-tag">pytest</span>
+                    </div>
+                    <div class="pj-final"><span class="pj-final-label" data-i18n-de="Abschlie&szlig;ender Gedanke">Final thought</span><span class="pj-final-text" data-i18n-de="Ein Leck, dessen Instruktion man benennen kann, ist ein Leck, das man auch beheben kann.">A leak you can name the instruction for is a leak you can actually fix.</span></div>
+                  </div>
+                  <div class="pj-visual pj-visual--static"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace" role="img" aria-label="TVLA t-statistic trace showing a leak detected at sample 58, attributed to a load instruction">
+  <text x="0" y="12" font-size="9" fill="#8B5CF6" letter-spacing="1.5">TVLA &#183; WELCH t-STATISTIC</text>
+  <line x1="0" y1="120" x2="440" y2="120" stroke="#2A2A32" stroke-width="1"/>
+  <line x1="0" y1="92" x2="440" y2="92" stroke="#F87171" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+  <line x1="0" y1="148" x2="440" y2="148" stroke="#F87171" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+  <text x="444" y="95" font-size="8" fill="#F87171" text-anchor="end" opacity=".8">+4.5</text>
+  <polyline fill="none" stroke="#8B5CF6" stroke-width="1.4" points="0,120 14,116 28,124 42,118 56,122 70,115 84,123 98,119 112,121 126,117 140,124 154,118 168,120 182,116 196,123 210,119 224,40 238,196 252,58 266,180 280,110 294,126 308,118 322,122 336,74 350,166 364,116 378,121 392,118 406,123 420,119 440,120"/>
+  <g opacity=".9">
+    <circle cx="224" cy="40" r="3" fill="#F87171"/>
+    <text x="232" y="36" font-size="9" fill="#F87171">max |t| = 163.24 @ sample 58</text>
+  </g>
+  <text x="0" y="222" font-size="9" fill="#00C4FF" letter-spacing="1.5">ATTRIBUTION</text>
+  <g font-size="9.5">
+    <text x="0" y="242" fill="#E5E5EA">pc=0x24</text><text x="72" y="242" fill="#F87171">|t| 163.24</text><text x="168" y="242" fill="#10B981">lbu  x6, 0(x6)</text>
+    <text x="0" y="258" fill="#E5E5EA">pc=0x30</text><text x="72" y="258" fill="#FBBF24">|t|  98.08</text><text x="168" y="258" fill="#10B981">bne  x6, x7, +12</text>
+  </g>
+  <text x="0" y="276" font-size="8" fill="#6E6E78">cycle &#8594; instruction mapping is exact, not inferred</text>
+</svg></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Project 02: RV32IM Core &mdash; 5-Stage Pipeline in SystemVerilog ── -->
+          <div class="pj-card reveal reveal-d1" id="pjRiscv" tabindex="0" role="button" aria-expanded="false"
+               style="--pj-color:#00C4FF;--pj-bg:rgba(0,196,255,.07)">
+            <div class="pj-header">
+              <span class="pj-num">02</span>
+              <div class="pj-header-mid">
+                <div class="pj-title-row">
+                  <span class="pj-htitle">RV32IM Core &mdash; 5-Stage Pipeline in SystemVerilog</span>
+                  <span class="pj-badge">RTL &middot; Computer Architecture</span>
+                  <span class="pj-status pj-status--active" data-i18n-de="In Entwicklung">Active Development</span>
+                </div>
+                <div class="pj-meta-row">
+                  <span class="pj-cat">SystemVerilog &middot; Verilator &middot; gshare BPU</span>
+                  <span class="pj-year">2026</span>
+                  <span class="pj-metric-pill">332k instr lockstep, 0 divergences</span>
+                </div>
+              </div>
+              <a href="https://github.com/Urvish-Kosta/riscv-rv32im-core" target="_blank" rel="noopener" class="pj-gh" onclick="event.stopPropagation()">
+                GitHub <svg viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              </a>
+              <div class="pj-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="pj-body">
+              <div class="pj-body-inner">
+                <div class="pj-content">
+                  <div class="pj-story">
+                    <div class="pj-story-block">
+                      <span class="pj-story-label" data-i18n-de="&#9888; Die Herausforderung">&#9888; The Challenge</span>
+                      <p class="pj-story-text" data-i18n-de="Eine Pipeline zu schreiben ist die leichte H&auml;lfte. Die schwere ist, sie &lt;strong&gt;als korrekt nachzuweisen&lt;/strong&gt;, ohne fremde Referenzmodelle zu borgen &mdash; und die Leistung ehrlich zu berichten, ohne einen Benchmark-Wert zu zitieren, den das Design nie gelaufen ist.">
+                        Writing a pipeline is the easy half. The hard half is <strong>proving it right</strong> without borrowing someone else's reference model &mdash; and then reporting performance honestly, without quoting a benchmark score the design never actually ran.
+                      </p>
+                    </div>
+                    <div class="pj-story-block">
+                      <span class="pj-story-label" data-i18n-de="&#128295; Was ich gebaut habe">&#128295; What I Built</span>
+                      <p class="pj-story-text" data-i18n-de="Zwei Kerne aus einem ISA-Paket: eine Einzeltakt-&lt;em&gt;Funktionsreferenz&lt;/em&gt; und die 5-stufige Pipeline im Test, die Leaf-Module und eine Verhaltensspezifikation teilen &mdash; so ist der Differenzvergleich aussagekr&auml;ftig statt zirkul&auml;r. Vollst&auml;ndige Hazard-Behandlung (EX/MEM- und MEM/WB-Forwarding, WB&#8594;ID-Bypass, Load-Use-Stall, 2-Takt-Control-Flush), eine iterative MDU mit ~34 Takten und ein zur Laufzeit w&auml;hlbarer Sprungvorhersager &mdash; off, bimodal oder gshare &uuml;ber 64-Eintrags-BTB und 256&times;2-Bit-PHT. Sechs Performance-Z&auml;hler als CSRs speisen Lockstep-Vergleicher, Trace-Viewer und Report-Generator.">
+                        Two cores from one ISA package: a single-cycle <em>functional reference</em> and the 5-stage pipeline under test, sharing leaf modules and one behavioural spec so the differential comparison is meaningful rather than circular. Full hazard handling (EX/MEM and MEM/WB forwarding, WB&#8594;ID bypass, load-use stall, 2-cycle control flush), an iterative ~34-cycle MDU, and a runtime-selectable branch predictor &mdash; off, bimodal, or gshare over a 64-entry BTB and 256&times;2-bit PHT. Six performance counters readable as CSRs feed a lockstep comparator, trace viewer and report generator.
+                      </p>
+                    </div>
+                    <div class="pj-outcome">
+                      <span class="pj-outcome-label" data-i18n-de="&#128200; Gemessene Ergebnisse">&#128200; Measured Outcomes</span>
+                      <div class="pj-outcome-items">
+                        <div class="pj-outcome-item">
+                          <span class="pj-outcome-val">332,134</span>
+                          <span class="pj-outcome-desc" data-i18n-de="in Lockstep verglichene Instruktionen &uuml;ber 18 Programme &mdash; 0 Abweichungen">retired instructions compared in lockstep across 18 programs &mdash; 0 divergences</span>
+                        </div>
+                        <div class="pj-outcome-item">
+                          <span class="pj-outcome-val">50.1% &#8594; 0.3%</span>
+                          <span class="pj-outcome-desc" data-i18n-de="Sprung-Fehlvorhersagen beim Wechsel bimodal &#8594; gshare bei alternierendem Sprung">branch mispredicts moving bimodal &#8594; gshare on an alternating branch</span>
+                        </div>
+                        <div class="pj-outcome-item">
+                          <span class="pj-outcome-val">1.00</span>
+                          <span class="pj-outcome-desc" data-i18n-de="bestes gemessenes CPI bei sprungvorhersagbaren Kerneln (1,16 bei Insertion Sort)">best measured CPI on branch-predictable kernels (1.16 on insertion sort)</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pj-decision">
+                      <div class="pj-decision-chrome">
+                        <span class="code-dot" style="background:#F87171"></span>
+                        <span class="code-dot" style="background:#FBBF24"></span>
+                        <span class="code-dot" style="background:#34D399"></span>
+                        <span class="code-viewer__file">decision.log &mdash; riscv_rv32im</span>
+                      </div>
+                      <span class="pj-decision-label" data-i18n-de="&#9878; Design-Entscheidung">&#9878; Design Decision</span>
+                      <p class="pj-decision-text" data-i18n-de="Die Lockstep-Referenz ist der eigene verifizierte Einzeltaktkern dieses Projekts, nicht Spike. Auf dem Papier ist das ein schw&auml;cheres Orakel &mdash; daher ist die Referenz selbst unabh&auml;ngig verankert, gegen selbstpr&uuml;fenden Assembler, dessen Erwartungswerte von Hand aus der RISC-V-Spezifikation abgeleitet wurden. Diese Kette offenzulegen ist besser, als eine DMIPS-Zahl zu zitieren, die das Design nie verdient hat.">The lockstep reference is this project's own verified single-cycle core, not Spike. That is a weaker oracle on paper &mdash; so the reference itself is anchored independently, against self-checking assembly whose expected values were derived by hand from the RISC-V spec. Stating that chain plainly beats quoting a DMIPS number the design never earned.</p>
+                    </div>
+                    <div class="pj-repro"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.2"/></svg><span data-i18n-de="&lt;strong&gt;Reproduzierbarkeit:&lt;/strong&gt; Entworfen und verifiziert &lt;em&gt;ausschlie&szlig;lich in Simulation&lt;/em&gt; (Verilator). Nicht auf FPGA oder Silizium ausgef&uuml;hrt; es werden keine Fl&auml;chen-, Frequenz- oder Leistungswerte behauptet. Jede Leistungszahl stammt aus einem eingecheckten Skript, das jeder erneut ausf&uuml;hren kann."><strong>Reproducibility:</strong> Designed and verified <em>entirely in simulation</em> (Verilator). Not run on FPGA or silicon; no area, frequency or power figures are claimed. Every performance number comes from a committed script that anyone can re-run.</span></div>
+                    <div class="pj-tags-row">
+                      <span class="pj-tag">SystemVerilog</span><span class="pj-tag">Verilator</span><span class="pj-tag">RISC-V</span><span class="pj-tag">gshare</span><span class="pj-tag">GTKWave</span><span class="pj-tag">Python</span><span class="pj-tag">GitHub Actions</span>
+                    </div>
+                    <div class="pj-final"><span class="pj-final-label" data-i18n-de="Abschlie&szlig;ender Gedanke">Final thought</span><span class="pj-final-text" data-i18n-de="Meilenstein M7 abgeschlossen &mdash; und die Verifikationskette ist der Teil, den ich in einer Pr&uuml;fung verteidigen w&uuml;rde.">Milestone M7 shipped &mdash; and the verification chain is the part I'd defend in a viva.</span></div>
+                  </div>
+                  <div class="pj-visual pj-visual--static"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace" role="img" aria-label="Five stage RV32IM pipeline with forwarding paths and measured CPI">
+  <text x="0" y="12" font-size="9" fill="#00C4FF" letter-spacing="1.5">RV32IM &#183; 5-STAGE PIPELINE</text>
+  <g>
+    <rect x="0"   y="30" width="78" height="40" rx="3" fill="rgba(0,196,255,.10)" stroke="#00C4FF" stroke-width="1"/>
+    <rect x="90"  y="30" width="78" height="40" rx="3" fill="rgba(0,196,255,.10)" stroke="#00C4FF" stroke-width="1"/>
+    <rect x="180" y="30" width="78" height="40" rx="3" fill="rgba(139,92,246,.12)" stroke="#8B5CF6" stroke-width="1"/>
+    <rect x="270" y="30" width="78" height="40" rx="3" fill="rgba(16,185,129,.10)" stroke="#10B981" stroke-width="1"/>
+    <rect x="360" y="30" width="78" height="40" rx="3" fill="rgba(245,158,11,.10)" stroke="#F59E0B" stroke-width="1"/>
+    <g font-size="11" fill="#E5E5EA" text-anchor="middle">
+      <text x="39" y="55">IF</text><text x="129" y="55">ID</text><text x="219" y="55">EX</text><text x="309" y="55">MEM</text><text x="399" y="55">WB</text>
+    </g>
+  </g>
+  <path d="M309 78 C309 100 219 100 219 78" fill="none" stroke="#10B981" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <path d="M399 78 C399 118 219 118 219 78" fill="none" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <path d="M399 78 C399 134 129 134 129 78" fill="none" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="219" y="152" font-size="8.5" fill="#6E6E78" text-anchor="middle">EX/MEM &#183; MEM/WB &#8594; EX forwarding &#183; WB&#8594;ID bypass</text>
+  <line x1="0" y1="168" x2="440" y2="168" stroke="#2A2A32"/>
+  <text x="0" y="188" font-size="9" fill="#10B981" letter-spacing="1.5">MEASURED</text>
+  <g font-size="9.5">
+    <text x="0" y="208" fill="#8E8E96">lockstep</text><text x="140" y="208" fill="#E5E5EA">332,134 instr</text><text x="300" y="208" fill="#10B981">0 divergences</text>
+    <text x="0" y="226" fill="#8E8E96">best CPI</text><text x="140" y="226" fill="#E5E5EA">1.00</text><text x="300" y="226" fill="#6E6E78">gshare</text>
+    <text x="0" y="244" fill="#8E8E96">mispredict</text><text x="140" y="244" fill="#F87171">50.1%</text><text x="196" y="244" fill="#6E6E78">&#8594;</text><text x="216" y="244" fill="#10B981">0.3%</text><text x="300" y="244" fill="#6E6E78">bimodal&#8594;gshare</text>
+    <text x="0" y="262" fill="#8E8E96">MDU unit</text><text x="140" y="262" fill="#E5E5EA">1012 / 1012</text>
+  </g>
+  <text x="0" y="278" font-size="8" fill="#6E6E78">simulation only (Verilator) &#183; not run on FPGA or silicon</text>
+</svg></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Project 03: atpg-toolkit &mdash; Fault Simulation &amp; Test Generation ── -->
+          <div class="pj-card reveal reveal-d2" id="pjAtpg" tabindex="0" role="button" aria-expanded="false"
+               style="--pj-color:#F59E0B;--pj-bg:rgba(245,158,11,.07)">
+            <div class="pj-header">
+              <span class="pj-num">03</span>
+              <div class="pj-header-mid">
+                <div class="pj-title-row">
+                  <span class="pj-htitle">atpg-toolkit &mdash; Fault Simulation &amp; Test Generation</span>
+                  <span class="pj-badge">VLSI Test &middot; DFT</span>
+                  <span class="pj-status pj-status--done" data-i18n-de="Abgeschlossen">Completed</span>
+                </div>
+                <div class="pj-meta-row">
+                  <span class="pj-cat">PODEM &middot; SAT redundancy &middot; ISCAS-85</span>
+                  <span class="pj-year">2026</span>
+                  <span class="pj-metric-pill">100% efficiency on 10/11 circuits</span>
+                </div>
+              </div>
+              <a href="https://github.com/Urvish-Kosta/atpg-toolkit" target="_blank" rel="noopener" class="pj-gh" onclick="event.stopPropagation()">
+                GitHub <svg viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              </a>
+              <div class="pj-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="pj-body">
+              <div class="pj-body-inner">
+                <div class="pj-content">
+                  <div class="pj-story">
+                    <div class="pj-story-block">
+                      <span class="pj-story-label" data-i18n-de="&#9888; Die Herausforderung">&#9888; The Challenge</span>
+                      <p class="pj-story-text" data-i18n-de="Jede ATPG-Demo kann eine Abdeckungszahl melden. Die Zahl, die ein echtes Werkzeug von einer Demo trennt, ist die der &lt;strong&gt;nicht testbaren&lt;/strong&gt; Fehler: Ein Fehler ohne m&ouml;glichen Test ist redundant, daf&uuml;r kann kein Generator verantwortlich gemacht werden &mdash; ein Fehler, bei dem der Generator nur aufgegeben hat, ist abgebrochen. Das zweite als das erste zu melden bl&auml;ht die Fehlereffizienz auf &mdash; die am leichtesten falsch angegebene Kennzahl dieses Feldes.">
+                        Any ATPG demo can report a coverage number. The number that separates a real tool from a demo is the <strong>untestable</strong> one: a fault with no possible test is redundant and no generator can be blamed for it, but a fault the generator merely gave up on is aborted. Reporting the second as the first quietly inflates fault efficiency &mdash; it is the easiest figure in this field to get wrong.
+                      </p>
+                    </div>
+                    <div class="pj-story-block">
+                      <span class="pj-story-label" data-i18n-de="&#128295; Was ich gebaut habe">&#128295; What I Built</span>
+                      <p class="pj-story-text" data-i18n-de="Vier Engines, die sich gegenseitig pr&uuml;fen: ein Referenz-Fehlersimulator, ein bitparalleler, ein PODEM-Testgenerator und ein SAT-basierter Beweiser. Redundanz wird ausschlie&szlig;lich auf Basis eines &lt;strong&gt;UNSAT-Beweises&lt;/strong&gt; behauptet, nie aus einem Abbruch angenommen; ein Fehler, bei dem der SAT-Solver das Zeitlimit erreicht, wird als &lt;em&gt;unbekannt&lt;/em&gt; gemeldet und ausdr&uuml;cklich aus der Effizienzzahl ausgeschlossen. Jeder gelieferte Mustersatz wird unabh&auml;ngig neu simuliert. Mit CLI, CI-Matrix f&uuml;r Python 3.10&ndash;3.12 und einem Skript, das die Ergebnistabelle neu erzeugt.">
+                        Four engines that check each other's work: a reference fault simulator, a bit-parallel one, a PODEM test generator, and a SAT-based prover. Redundancy is only ever claimed on the strength of an <strong>UNSAT proof</strong>, never assumed from an abort; a fault the SAT solver times out on is reported as <em>unknown</em> and explicitly excluded from the efficiency figure. Every delivered pattern set is independently re-simulated to confirm the coverage it claims. Packaged with a CLI, a Python 3.10&ndash;3.12 CI matrix, and a script that regenerates the results table from scratch.
+                      </p>
+                    </div>
+                    <div class="pj-outcome">
+                      <span class="pj-outcome-label" data-i18n-de="&#128200; Gemessene Ergebnisse">&#128200; Measured Outcomes</span>
+                      <div class="pj-outcome-items">
+                        <div class="pj-outcome-item">
+                          <span class="pj-outcome-val">10 / 11</span>
+                          <span class="pj-outcome-desc" data-i18n-de="ISCAS-85-Schaltungen erreichen 100% Fehlereffizienz">ISCAS-85 circuits reach 100% fault efficiency</span>
+                        </div>
+                        <div class="pj-outcome-item">
+                          <span class="pj-outcome-val">&#10003;</span>
+                          <span class="pj-outcome-desc" data-i18n-de="Redundanzfehler-Anzahlen stimmen f&uuml;r jede Schaltung mit den publizierten Werten &uuml;berein">redundant-fault counts match the published values for every circuit</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pj-repro"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.2"/></svg><span data-i18n-de="&lt;strong&gt;Reproduzierbarkeit:&lt;/strong&gt; Nur kombinatorische Haftfehler &mdash; kein sequentielles ATPG, keine Delay- oder Bridging-Fehlermodelle. Laufzeiten sind einkernig auf einer Maschine gemessen und indikativ, kein Leistungsvergleich mit kommerziellen Werkzeugen."><strong>Reproducibility:</strong> Combinational stuck-at only &mdash; no sequential ATPG, no delay or bridging fault models. Runtimes are single-threaded on one machine and are indicative, not a performance claim against commercial tools.</span></div>
+                    <div class="pj-tags-row">
+                      <span class="pj-tag">Python</span><span class="pj-tag">PODEM</span><span class="pj-tag">SAT</span><span class="pj-tag">ISCAS-85</span><span class="pj-tag">pytest</span><span class="pj-tag">GitHub Actions</span>
+                    </div>
+                    <div class="pj-final"><span class="pj-final-label" data-i18n-de="Abschlie&szlig;ender Gedanke">Final thought</span><span class="pj-final-text" data-i18n-de="Die nicht testbaren Fehler richtig zu behandeln z&auml;hlt mehr als eine hohe Abdeckungszahl.">Getting the untestable faults right matters more than getting the coverage number high.</span></div>
+                  </div>
+                  <div class="pj-visual pj-visual--static"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace" role="img" aria-label="ISCAS-85 fault coverage and efficiency per circuit">
+  <text x="0" y="12" font-size="9" fill="#F59E0B" letter-spacing="1.5">ISCAS-85 &#183; FAULT COVERAGE</text>
+  <g font-size="8.5"><text x="0" y="38" fill="#8E8E96">c17</text><rect x="52" y="30" width="300" height="8" rx="2" fill="#1C1C22"/><rect x="52" y="30" width="300.0" height="8" rx="2" fill="#F59E0B" opacity=".85"/><text x="362" y="38" fill="#E5E5EA">100.00%</text><text x="0" y="55" fill="#8E8E96">c432</text><rect x="52" y="47" width="300" height="8" rx="2" fill="#1C1C22"/><rect x="52" y="47" width="262.0" height="8" rx="2" fill="#F59E0B" opacity=".85"/><text x="362" y="55" fill="#E5E5EA">99.24%</text><text x="0" y="72" fill="#8E8E96">c499</text><rect x="52" y="64" width="300" height="8" rx="2" fill="#1C1C22"/><rect x="52" y="64" width="247.0" height="8" rx="2" fill="#F59E0B" opacity=".85"/><text x="362" y="72" fill="#E5E5EA">98.94%</text><text x="0" y="89" fill="#8E8E96">c880</text><rect x="52" y="81" width="300" height="8" rx="2" fill="#1C1C22"/><rect x="52" y="81" width="300.0" height="8" rx="2" fill="#F59E0B" opacity=".85"/><text x="362" y="89" fill="#E5E5EA">100.00%</text><text x="0" y="106" fill="#8E8E96">c1355</text><rect x="52" y="98" width="300" height="8" rx="2" fill="#1C1C22"/><rect x="52" y="98" width="274.5" height="8" rx="2" fill="#F59E0B" opacity=".85"/><text x="362" y="106" fill="#E5E5EA">99.49%</text><text x="0" y="123" fill="#8E8E96">c1908</text><rect x="52" y="115" width="300" height="8" rx="2" fill="#1C1C22"/><rect x="52" y="115" width="276.0" height="8" rx="2" fill="#F59E0B" opacity=".85"/><text x="362" y="123" fill="#E5E5EA">99.52%</text><text x="0" y="140" fill="#8E8E96">c2670</text><rect x="52" y="132" width="300" height="8" rx="2" fill="#1C1C22"/><rect x="52" y="132" width="87.0" height="8" rx="2" fill="#F59E0B" opacity=".85"/><text x="362" y="140" fill="#E5E5EA">95.74%</text><text x="0" y="157" fill="#8E8E96">c3540</text><rect x="52" y="149" width="300" height="8" rx="2" fill="#1C1C22"/><rect x="52" y="149" width="100.0" height="8" rx="2" fill="#F59E0B" opacity=".85"/><text x="362" y="157" fill="#E5E5EA">96.00%</text><text x="0" y="174" fill="#8E8E96">c5315</text><rect x="52" y="166" width="300" height="8" rx="2" fill="#1C1C22"/><rect x="52" y="166" width="245.0" height="8" rx="2" fill="#F59E0B" opacity=".85"/><text x="362" y="174" fill="#E5E5EA">98.90%</text><text x="0" y="191" fill="#8E8E96">c7552</text><rect x="52" y="183" width="300" height="8" rx="2" fill="#1C1C22"/><rect x="52" y="183" width="213.0" height="8" rx="2" fill="#F59E0B" opacity=".85"/><text x="362" y="191" fill="#E5E5EA">98.26%</text><text x="0" y="208" fill="#8E8E96">c6288</text><rect x="52" y="200" width="300" height="8" rx="2" fill="#1C1C22"/><rect x="52" y="200" width="278.0" height="8" rx="2" fill="#F59E0B" opacity=".85"/><text x="362" y="208" fill="#E5E5EA">99.56%</text></g>
+  <line x1="0" y1="222" x2="440" y2="222" stroke="#2A2A32"/>
+  <g font-size="9.5">
+    <text x="0" y="242" fill="#8E8E96">efficiency</text><text x="100" y="242" fill="#10B981">100% on 10 / 11 circuits</text>
+    <text x="0" y="260" fill="#8E8E96">redundant</text><text x="100" y="260" fill="#E5E5EA">proven by UNSAT, never assumed</text>
+  </g>
+  <text x="0" y="276" font-size="8" fill="#6E6E78">matches published redundant-fault counts</text>
+</svg></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Project 4: Cortex-M0 DesignStart SoC on Atlys ── -->
+          <div class="pj-card reveal" id="pj1" tabindex="0" role="button" aria-expanded="false"
+               style="--pj-color:#4A7CF7;--pj-bg:rgba(74,124,247,.07)">
+            <div class="pj-header">
+              <span class="pj-num">04</span>
+              <div class="pj-header-mid">
+                <div class="pj-title-row">
+                  <span class="pj-htitle">Arm Cortex-M0 DesignStart SoC on FPGA</span>
+                  <span class="pj-badge">FPGA &middot; RTL</span>
+                  <span class="pj-status pj-status--done" data-i18n-de="Abgeschlossen">Completed</span>
+                </div>
+                <div class="pj-meta-row">
+                  <span class="pj-cat">Spartan-6 &middot; VHDL AHB-Lite &middot; bare-metal C</span>
+                  <span class="pj-year">2022</span>
+                  <span class="pj-metric-pill">verified on hardware</span>
+                </div>
+              </div>
+              <a href="https://github.com/Urvish-Kosta/cortex-m0-designstart-atlys" target="_blank" rel="noopener" class="pj-gh" onclick="event.stopPropagation()">
+                GitHub <svg viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              </a>
+              <div class="pj-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="pj-body">
+              <div class="pj-body-inner">
+                <div class="pj-content">
+                  <div class="pj-story">
+                    <div class="pj-story-block">
+                      <span class="pj-story-label" data-i18n-de="&#9888; Die Herausforderung">&#9888; The Challenge</span>
+                      <p class="pj-story-text" data-i18n-de="Einen Softprozessor auf ein FPGA zu bringen ist der leichte Teil. Daraus ein &lt;strong&gt;n&uuml;tzliches SoC&lt;/strong&gt; zu machen ist die Arbeit: Der Kern kommt als AHB-Lite-Master und sonst nichts &mdash; keine Speicherkarte, keine Peripherie, kein Bootpfad, keine Schnittstelle zum Menschen. Alles zwischen Bus und Board muss entworfen, geschrieben und verifiziert werden.">
+                        Dropping a soft processor onto an FPGA is the easy part. Making it a <strong>useful SoC</strong> is the work: the core arrives as an AHB-Lite master and nothing else &mdash; no memory map, no peripherals, no boot path, no way to talk to a human. Everything between the bus and the board has to be designed, written and verified.
+                      </p>
+                    </div>
+                    <div class="pj-story-block">
+                      <span class="pj-story-label" data-i18n-de="&#128295; Was ich gebaut habe">&#128295; What I Built</span>
+                      <p class="pj-story-text" data-i18n-de="Ein vollst&auml;ndiges kleines SoC um den Arm-Cortex-M0-DesignStart-Kern auf einem Digilent Atlys (Spartan-6 XC6SLX45): ein &lt;strong&gt;AHB-Lite-Decoder&lt;/strong&gt;, 64&nbsp;KB Block-RAM-Bootspeicher und drei von Grund auf geschriebene VHDL-Peripherien &mdash; UART, entprelltes GPIO und PWM &mdash; sowie Takt-/Reset-Erzeugung von 100 auf 50&nbsp;MHz. Darauf Bare-Metal-C-Firmware f&uuml;r einen interaktiven Demonstrator &uuml;ber eine serielle 9600-8N1-Konsole: Task-Men&uuml;, PWM-Tastgrad von den Schiebeschaltern und zwei LED-Animationen. Jede Peripherie hat eine VHDL-Testbench, die Firmware-Musterlogik hostseitige Unity-Unit-Tests, und CI f&uuml;hrt beides bei jedem Push aus.">
+                        A complete small SoC around the Arm Cortex-M0 DesignStart core on a Digilent Atlys (Spartan-6 XC6SLX45): an <strong>AHB-Lite decoder</strong>, 64&nbsp;KB block-RAM boot memory, and three VHDL peripherals written from scratch &mdash; UART, debounced GPIO and PWM &mdash; plus clock/reset generation from 100 to 50&nbsp;MHz. On top of it, bare-metal C firmware driving an interactive demonstrator over a 9600&nbsp;8N1 serial console: a task menu, PWM duty read from the slide switches, and two LED animations. Every peripheral has a VHDL testbench, the firmware pattern logic has host-side Unity unit tests, and CI runs both on every push.
+                      </p>
+                    </div>
+                    <div class="pj-outcome">
+                      <span class="pj-outcome-label" data-i18n-de="&#128200; Gemessene Ergebnisse">&#128200; Measured Outcomes</span>
+                      <div class="pj-outcome-items">
+                        <div class="pj-outcome-item">
+                          <span class="pj-outcome-val">3</span>
+                          <span class="pj-outcome-desc" data-i18n-de="AHB-Lite-Peripherien in VHDL geschrieben und per Testbench verifiziert">AHB-Lite peripherals written in VHDL and verified by testbench</span>
+                        </div>
+                        <div class="pj-outcome-item">
+                          <span class="pj-outcome-val">Silicon</span>
+                          <span class="pj-outcome-desc" data-i18n-de="auf echter Hardware gelaufen, nicht nur in Simulation &mdash; mit Fotos des Boards">ran on real hardware, not just simulation &mdash; board photos included</span>
                         </div>
                       </div>
                     </div>
@@ -3978,10 +4358,10 @@
                         <span class="code-dot" style="background:#F87171"></span>
                         <span class="code-dot" style="background:#FBBF24"></span>
                         <span class="code-dot" style="background:#34D399"></span>
-                        <span class="code-viewer__file">decision.log &mdash; arm_softcore</span>
+                        <span class="code-viewer__file">decision.log &mdash; cortex_m0_atlys</span>
                       </div>
                       <span class="pj-decision-label" data-i18n-de="&#9878; Design-Entscheidung">&#9878; Design Decision</span>
-                      <p class="pj-decision-text" data-i18n-de="Erw&auml;gte, die I/O des Snake-Spiels per Bit-Banging &uuml;ber GPIO direkt aus der Anwendungsschleife zu steuern, verlagerte die Interrupt-Behandlung stattdessen aber in einen dedizierten RTOS-Task &mdash; und trennte so das zeitkritische Input-Polling von der Rendering-Logik. Das ist der Grund, warum das Ziel von 1.000+ gleichzeitigen Tasks ohne Frame-Drops erreicht wurde.">Considered bit-banging the snake game's I/O over GPIO directly from the application loop, but moved interrupt handling into a dedicated RTOS task instead &mdash; isolating timing-critical input polling from rendering logic. This is what made the 1,000+ concurrent task target survive without frame drops.</p>
+                      <p class="pj-decision-text" data-i18n-de="Die LED-Musterlogik h&auml;tte vollst&auml;ndig in der Hauptschleife der Firmware liegen k&ouml;nnen, wo sie ohne Board nicht testbar ist. Stattdessen wurde sie in reine Funktionen ausgelagert &mdash; das Musterverhalten ist so durch hostseitige Unity-Tests in CI abgedeckt, und nur die Registerzugriffe brauchen Hardware. Das ist der Unterschied zwischen einem Projekt, das man regressionstesten kann, und einem, das man nur vorf&uuml;hren kann.">The LED-pattern logic could have lived entirely inside the firmware's main loop, where it is untestable without a board. It was factored into pure functions instead, so the pattern behaviour is covered by host-side Unity tests in CI and only the register writes need hardware &mdash; the difference between a project you can regression-test and one you can only demo.</p>
                     </div>
 
                     <!-- Code viewer -->
@@ -3990,47 +4370,39 @@
                         <span class="code-dot" style="background:#F87171"></span>
                         <span class="code-dot" style="background:#FBBF24"></span>
                         <span class="code-dot" style="background:#34D399"></span>
-                        <span class="code-viewer__file">m0_softcore_top.v</span>
-                        <span class="code-viewer__lang">Verilog</span>
+                        <span class="code-viewer__file">rtl/soc/ahb_decoder.vhd</span>
+                        <span class="code-viewer__lang">VHDL</span>
                       </div>
-                      <pre class="code-viewer__body"><code><span class="cln">1</span>  <span class="ck">module</span> <span class="cf">m0_softcore_top</span> (
-<span class="cln">2</span>      <span class="ck">input</span>  <span class="ct">wire</span>        clk_50mhz,
-<span class="cln">3</span>      <span class="ck">input</span>  <span class="ct">wire</span>        rst_n,
-<span class="cln">4</span>      <span class="ck">output</span> <span class="ct">wire</span> [15:0] gpio_out,
-<span class="cln">5</span>      <span class="ck">input</span>  <span class="ct">wire</span> [3:0]  btn_in
-<span class="cln">6</span>  );
-<span class="cln">7</span>
-<span class="cln">8</span>      <span class="cc">// AHB-Lite bus connecting Cortex-M0 core to peripherals</span>
-<span class="cln">9</span>      <span class="ct">wire</span> [31:0] haddr, hwdata, hrdata;
-<span class="cln">10</span>     <span class="ct">wire</span>        hwrite, hready;
-<span class="cln">11</span>
-<span class="cln">12</span>     cortex_m0_core u_core (
-<span class="cln">13</span>         .HCLK    (clk_50mhz),
-<span class="cln">14</span>         .HRESETn (rst_n),
-<span class="cln">15</span>         .HADDR   (haddr),
-<span class="cln">16</span>         .HWDATA  (hwdata),
-<span class="cln">17</span>         .HRDATA  (hrdata),
-<span class="cln">18</span>         .HWRITE  (hwrite),
-<span class="cln">19</span>         .HREADY  (hready)
+                      <pre class="code-viewer__body"><code><span class="cln">1</span>  <span class="cc">-- Address decode (see docs/memory-map.md):</span>
+<span class="cln">2</span>  <span class="cc">--   slave 0 : 0x0000_0000 .. 0x0000_FFFF   boot memory (64 KB)</span>
+<span class="cln">3</span>  <span class="cc">--   slave 1 : 0x4000_0000 .. 0x4000_0FFF   UART</span>
+<span class="cln">4</span>  <span class="cc">--   slave 2 : 0x4000_1000 .. 0x4000_1FFF   GPIO</span>
+<span class="cln">5</span>  <span class="cc">--   slave 3 : 0x4000_2000 .. 0x4000_2FFF   PWM</span>
+<span class="cln">6</span>
+<span class="cln">7</span>  <span class="ck">entity</span> <span class="cf">ahb_decoder</span> <span class="ck">is</span>
+<span class="cln">8</span>      <span class="ck">port</span> (
+<span class="cln">9</span>          HCLK      : <span class="ck">in</span>  <span class="ct">std_logic</span>;
+<span class="cln">10</span>         HRESETn   : <span class="ck">in</span>  <span class="ct">std_logic</span>;
+<span class="cln">11</span>         HADDR     : <span class="ck">in</span>  <span class="ct">std_logic_vector</span>(31 <span class="ck">downto</span> 0);
+<span class="cln">12</span>         HTRANS    : <span class="ck">in</span>  <span class="ct">std_logic_vector</span>(1 <span class="ck">downto</span> 0);
+<span class="cln">13</span>         HSEL_uart : <span class="ck">out</span> <span class="ct">std_logic</span>;
+<span class="cln">14</span>         HSEL_gpio : <span class="ck">out</span> <span class="ct">std_logic</span>;
+<span class="cln">15</span>         HSEL_pwm  : <span class="ck">out</span> <span class="ct">std_logic</span>;
+<span class="cln">16</span>         <span class="cc">-- read data / HREADY / HRESP muxed back to the master</span>
+<span class="cln">17</span>         HRDATA    : <span class="ck">out</span> <span class="ct">std_logic_vector</span>(31 <span class="ck">downto</span> 0);
+<span class="cln">18</span>         HREADY    : <span class="ck">out</span> <span class="ct">std_logic</span>;
+<span class="cln">19</span>         HRESP     : <span class="ck">out</span> <span class="ct">std_logic</span>
 <span class="cln">20</span>     );
-<span class="cln">21</span>
-<span class="cln">22</span>     <span class="cc">// GPIO peripheral mapped at 0x4000_0000 — drives snake game I/O</span>
-<span class="cln">23</span>     gpio_peripheral <span class="cv">#</span>(.BASE_ADDR(<span class="cnum">32'h4000_0000</span>)) u_gpio (
-<span class="cln">24</span>         .hclk(clk_50mhz), .haddr(haddr), .hwdata(hwdata),
-<span class="cln">25</span>         .hrdata(hrdata), .hwrite(hwrite),
-<span class="cln">26</span>         .gpio_out(gpio_out), .btn_in(btn_in)
-<span class="cln">27</span>     );
-<span class="cln">28</span>
-<span class="cln">29</span> <span class="ck">endmodule</span></code></pre>
-                      <div class="code-viewer__footer" data-i18n-de="Repr&auml;sentativer Ausschnitt &middot; vollst&auml;ndiger Quellcode auf Anfrage">Representative excerpt &middot; full source on request</div>
+<span class="cln">21</span> <span class="ck">end entity</span> <span class="cf">ahb_decoder</span>;</code></pre>
+                      <div class="code-viewer__footer" data-i18n-de="Ausschnitt aus dem Repository &middot; vollst&auml;ndige Quelle auf GitHub">Excerpt from the repository &middot; full source on GitHub</div>
                     </div>
 
-                    <div class="pj-repro"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.2"/></svg><span data-i18n-de="&lt;strong&gt;Reproduzierbarkeit:&lt;/strong&gt; Einzelnes Spartan-6-Entwicklungsboard, keine Cross-Board-Validierung durchgef&uuml;hrt. Latenz &uuml;ber internen Zykluszähler gemessen, nicht mit externem Oszilloskop &mdash; als richtungsweisend zu betrachten, nicht laborzertifiziert."><strong>Reproducibility:</strong> Single Spartan-6 dev board, no cross-board validation performed. Latency measured via internal cycle counter, not external scope &mdash; treat as directional, not lab-certified.</span></div>
+                    <div class="pj-repro"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.2"/></svg><span data-i18n-de="&lt;strong&gt;Reproduzierbarkeit:&lt;/strong&gt; Urspr&uuml;nglich 2022 als M.Tech-Projekt an der Nirma University entwickelt; dieses Repository ist eine bereinigte, vollst&auml;ndig dokumentierte Rekonstruktion dieser Arbeit. Auf einem einzelnen Atlys-Board validiert &mdash; keine board&uuml;bergreifende Validierung. Der Arm-DesignStart-Kern selbst ist Fremd-IP, nicht mein RTL."><strong>Reproducibility:</strong> Originally developed in 2022 as an M.Tech project at Nirma University; this repository is a cleaned-up, fully documented reconstruction of that work. Validated on a single Atlys board &mdash; no cross-board validation. The Arm DesignStart core itself is third-party IP, not my RTL.</span></div>
                     <div class="pj-tags-row">
-                      <span class="pj-tag">Spartan-6</span><span class="pj-tag">ARM Cortex-M0</span>
-                      <span class="pj-tag">FreeRTOS</span><span class="pj-tag">Vivado</span><span class="pj-tag">MATLAB</span>
+                      <span class="pj-tag">Spartan-6</span><span class="pj-tag">Arm Cortex-M0</span>
+                      <span class="pj-tag">VHDL</span><span class="pj-tag">AHB-Lite</span><span class="pj-tag">Bare-metal C</span><span class="pj-tag">Unity</span><span class="pj-tag">Vivado</span><span class="pj-tag">ISim</span>
                     </div>
-                    <div class="pj-final"><span class="pj-final-label" data-i18n-de="Abschließender Gedanke">Final thought</span><span class="pj-final-text" data-i18n-de="Der Beweis, dass ein Softprozessor auf FPGA echte, latenzkritische Software ausf&uuml;hren kann &mdash; nicht nur eine Testbench besteht.">Proof that a soft processor on FPGA can run real, latency-sensitive software &mdash; not just pass a testbench.</span></div>
+                    <div class="pj-final"><span class="pj-final-label" data-i18n-de="Abschließender Gedanke">Final thought</span><span class="pj-final-text" data-i18n-de="Ein Softcore wird erst dann zu einem SoC, wenn jemand den Bus, den Speicher und die Peripherie baut &mdash; das ist die eigentliche Arbeit.">A soft core only becomes an SoC once somebody builds the bus, the memory and the peripherals &mdash; that is the actual work.</span></div>
                   </div>
                   <div class="pj-visual"><canvas id="cvArm"></canvas></div>
                 </div>
@@ -4038,141 +4410,16 @@
             </div>
           </div>
 
-          <!-- ── Project 2: Smart Blind Stick ── -->
-          <div class="pj-card reveal reveal-d1" id="pj2" tabindex="0" role="button" aria-expanded="false"
-               style="--pj-color:#8B5CF6;--pj-bg:rgba(139,92,246,.07)">
-            <div class="pj-header">
-              <span class="pj-num">02</span>
-              <div class="pj-header-mid">
-                <div class="pj-title-row">
-                  <span class="pj-htitle">Smart Blind Stick &mdash; AI Vision Assistant</span>
-                  <span class="pj-badge">AI &middot; Edge ML</span>
-                </div>
-                <div class="pj-meta-row">
-                  <span class="pj-cat">BERT &middot; CLIP &middot; ViLT &middot; Raspberry Pi-4</span>
-                  <span class="pj-year">2022</span>
-                  <span class="pj-metric-pill">3 AI models fused on edge</span>
-                </div>
-              </div>
-              <a href="https://github.com/Urvish-Kosta" target="_blank" rel="noopener" class="pj-gh" onclick="event.stopPropagation()">
-                GitHub <svg viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-              </a>
-              <div class="pj-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-            </div>
-            <div class="pj-body">
-              <div class="pj-body-inner">
-                <div class="pj-content">
-                  <div class="pj-story">
-                    <div class="pj-story-block">
-                      <span class="pj-story-label" data-i18n-de="&#9888; Die Herausforderung">&#9888; The Challenge</span>
-                      <p class="pj-story-text" data-i18n-de="Drei gro&szlig;e KI-Modelle &lt;strong&gt;gleichzeitig auf einem Raspberry Pi-4&lt;/strong&gt; laufen zu lassen &mdash; einem Ger&auml;t ohne GPU &mdash; und dabei Reaktionszeiten zu halten, die schnell genug sind, um jemandem tats&auml;chlich in Echtzeit bei der Navigation zu helfen. Speicher, Latenz und Modellkoordination waren allesamt kritische Engp&auml;sse.">
-                        Running <strong>three large AI models simultaneously on a Raspberry Pi-4</strong> &mdash; a device with no GPU &mdash; while maintaining response times fast enough to actually help someone navigate in real time. Memory, latency, and model coordination were all critical bottlenecks.
-                      </p>
-                    </div>
-                    <div class="pj-story-block">
-                      <span class="pj-story-label" data-i18n-de="&#128295; Was ich gebaut habe">&#128295; What I Built</span>
-                      <p class="pj-story-text" data-i18n-de="&lt;strong&gt;CLIP&lt;/strong&gt; f&uuml;r Echtzeit-Bildbeschreibung (Szenenverst&auml;ndnis), &lt;strong&gt;BERT&lt;/strong&gt; f&uuml;r die Sprachverarbeitung von Umgebungsbeschreibungen und &lt;strong&gt;ViLT&lt;/strong&gt; f&uuml;r visuelle Frage-Antwort-Funktionen integriert, damit der Nutzer gezielte Fragen zu seiner Umgebung stellen kann. Alle drei Modelle wurden optimiert, quantisiert und so orchestriert, dass sie auf &lt;strong&gt;reiner CPU-Embedded-Hardware&lt;/strong&gt; mit Audio-Ausgabe laufen.">
-                        Integrated <strong>CLIP</strong> for real-time image captioning (scene understanding), <strong>BERT</strong> for natural language processing of environment descriptions, and <strong>ViLT</strong> for visual question answering so the user can ask specific questions about their surroundings. All three models were optimised, quantised, and orchestrated to run on <strong>CPU-only embedded hardware</strong> with audio output feedback.
-                      </p>
-                    </div>
-                    <div class="pj-outcome">
-                      <span class="pj-outcome-label" data-i18n-de="&#128200; Wirkung">&#128200; Impact</span>
-                      <div class="pj-outcome-items">
-                        <div class="pj-outcome-item">
-                          <span class="pj-outcome-val">3×</span>
-                          <span class="pj-outcome-desc" data-i18n-de="hochmoderne KI-Modelle, die auf einem einzigen eingebetteten Ger&auml;t laufen">state-of-the-art AI models running on a single embedded device</span>
-                        </div>
-                        <div class="pj-outcome-item">
-                          <span class="pj-outcome-val">Real</span>
-                          <span class="pj-outcome-desc" data-i18n-de="assistive Technologie f&uuml;r sehbehinderte Nutzer, keine Simulation">assistive technology for visually impaired users, not a simulation</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pj-repro"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.2"/></svg><span data-i18n-de="&lt;strong&gt;Reproduzierbarkeit:&lt;/strong&gt; Validiert an einer kleinen Anzahl von Innenraum-Testszenarien, kein formaler Benchmark-Datensatz. Reale Lichtverh&auml;ltnisse und Au&szlig;enbedingungen wurden nicht systematisch getestet."><strong>Reproducibility:</strong> Validated on a small set of indoor test scenarios, not a formal benchmark dataset. Real-world lighting and outdoor conditions were not systematically tested.</span></div>
-                    <div class="pj-tags-row">
-                      <span class="pj-tag">BERT</span><span class="pj-tag">CLIP</span><span class="pj-tag">ViLT</span>
-                      <span class="pj-tag">TensorFlow</span><span class="pj-tag">RPi-4</span>
-                    </div>
-                    <div class="pj-final"><span class="pj-final-label" data-i18n-de="Abschließender Gedanke">Final thought</span><span class="pj-final-text" data-i18n-de="Drei State-of-the-Art-Modelle, null GPU, echte assistive Wirkung &mdash; Beschr&auml;nkungen erzwingen das beste Engineering.">Three SOTA models, zero GPU, real assistive impact &mdash; constraints force the best engineering.</span></div>
-                  </div>
-                  <div class="pj-visual"><canvas id="cvBlind"></canvas></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ── Project 3: IIoT LoRa ── -->
-          <div class="pj-card reveal reveal-d2" id="pj3" tabindex="0" role="button" aria-expanded="false"
-               style="--pj-color:#00C4FF;--pj-bg:rgba(0,196,255,.07)">
-            <div class="pj-header">
-              <span class="pj-num">03</span>
-              <div class="pj-header-mid">
-                <div class="pj-title-row">
-                  <span class="pj-htitle">IIoT Gateway Data Acquisition System</span>
-                  <span class="pj-badge">IoT &middot; LoRa</span>
-                </div>
-                <div class="pj-meta-row">
-                  <span class="pj-cat">LoRa &middot; Arduino &middot; Linux &middot; Cadence</span>
-                  <span class="pj-year">2021</span>
-                  <span class="pj-metric-pill">35% efficiency gain</span>
-                </div>
-              </div>
-              <a href="https://github.com/Urvish-Kosta" target="_blank" rel="noopener" class="pj-gh" onclick="event.stopPropagation()">
-                GitHub <svg viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-              </a>
-              <div class="pj-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-            </div>
-            <div class="pj-body">
-              <div class="pj-body-inner">
-                <div class="pj-content">
-                  <div class="pj-story">
-                    <div class="pj-story-block">
-                      <span class="pj-story-label" data-i18n-de="&#9888; Die Herausforderung">&#9888; The Challenge</span>
-                      <p class="pj-story-text" data-i18n-de="Industrielle Umgebungen sind elektrisch verrauscht, physisch weitl&auml;ufig und infrastrukturarm. &lt;strong&gt;Zuverl&auml;ssige Sensordaten &uuml;ber hunderte Meter&lt;/strong&gt; ohne WLAN-, Mobilfunk- oder Kabelinfrastruktur zu erhalten, erfordert einen grundlegend anderen Funkansatz &mdash; LoRas Chirp-Spread-Spectrum-Verfahren.">
-                        Industrial environments are electrically noisy, physically large, and infrastructure-poor. Getting <strong>reliable sensor data across hundreds of metres</strong> without WiFi, cellular, or cable infrastructure requires a fundamentally different radio approach &mdash; LoRa&rsquo;s chirp spread spectrum.
-                      </p>
-                    </div>
-                    <div class="pj-story-block">
-                      <span class="pj-story-label" data-i18n-de="&#128295; Was ich gebaut habe">&#128295; What I Built</span>
-                      <p class="pj-story-text" data-i18n-de="Eine verteilte Datenerfassungsarchitektur entworfen, bei der mehrere Sensorknoten &uuml;ber &lt;strong&gt;LoRa-Funk&lt;/strong&gt; mit einem zentralen Gateway kommunizieren. Analytische Pipelines zur Verarbeitung von Sensor-Streamingdaten gebaut, &lt;strong&gt;Anomalieerkennungsmodelle&lt;/strong&gt; (Autoencoder, Isolation Forest) in angepasste Linux-Kernel integriert und Echtzeit-Dashboards f&uuml;r industrielle Entscheidungen bereitgestellt.">
-                        Designed a distributed data acquisition architecture with multiple sensor nodes communicating over <strong>LoRa radio</strong> to a central gateway. Built analytical pipelines to process streaming sensor data, integrated <strong>anomaly detection models</strong> (Autoencoders, Isolation Forest) into custom Linux kernels, and exposed real-time dashboards for industrial decision-making.
-                      </p>
-                    </div>
-                    <div class="pj-outcome">
-                      <span class="pj-outcome-label" data-i18n-de="&#128200; Gemessene Ergebnisse">&#128200; Measured Outcomes</span>
-                      <div class="pj-outcome-items">
-                        <div class="pj-outcome-item">
-                          <span class="pj-outcome-val">35%</span>
-                          <span class="pj-outcome-desc" data-i18n-de="Verbesserung der Daten&uuml;bertragungseffizienz">improvement in data transmission efficiency</span>
-                        </div>
-                        <div class="pj-outcome-item">
-                          <span class="pj-outcome-val">20%</span>
-                          <span class="pj-outcome-desc" data-i18n-de="Reduzierung von Systemschwachstellen durch sichere Protokolle">reduction in system vulnerabilities via secure protocols</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pj-repro"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.2"/></svg><span data-i18n-de="&lt;strong&gt;Reproduzierbarkeit:&lt;/strong&gt; Effizienzgewinn gegen eine einzelne fr&uuml;here Baseline-Konfiguration gemessen, vor Ort an einem einzigen industriellen Testort &mdash; noch nicht &uuml;ber mehrere Einsatzorte hinweg validiert."><strong>Reproducibility:</strong> Efficiency gain measured against a single prior baseline configuration, on-site at one industrial test location &mdash; not yet validated across multiple deployment sites.</span></div>
-                    <div class="pj-tags-row">
-                      <span class="pj-tag">LoRa</span><span class="pj-tag">Arduino Mega</span>
-                      <span class="pj-tag">Linux Kernel</span><span class="pj-tag">Cadence</span><span class="pj-tag">Autoencoder</span>
-                    </div>
-                    <div class="pj-final"><span class="pj-final-label" data-i18n-de="Abschließender Gedanke">Final thought</span><span class="pj-final-text" data-i18n-de="Verteilte Systeme versagen im Feld, nicht im Labor &mdash; das hat mich gelehrt, von Anfang an f&uuml;r St&ouml;rrauschen zu entwerfen.">Distributed systems fail in the field, not the lab &mdash; this taught me to design for noise from day one.</span></div>
-                  </div>
-                  <div class="pj-visual"><canvas id="cvLoRa"></canvas></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ── Project 4: Fruit CNN + IEEE ── -->
+          <!-- ── Project 5: Fruit Quality Detection ── -->
           <div class="pj-card reveal reveal-d3" id="pj4" tabindex="0" role="button" aria-expanded="false"
                style="--pj-color:#F59E0B;--pj-bg:rgba(245,158,11,.07)">
             <div class="pj-header">
-              <span class="pj-num">04</span>
+              <span class="pj-num">05</span>
               <div class="pj-header-mid">
                 <div class="pj-title-row">
                   <span class="pj-htitle">Fruit Quality Detection &mdash; IEEE Published</span>
                   <span class="pj-badge">&#9733; IEEE 2023</span>
+                  <span class="pj-status pj-status--done" data-i18n-de="Abgeschlossen">Completed</span>
                 </div>
                 <div class="pj-meta-row">
                   <span class="pj-cat">PyTorch &middot; CNN &middot; Grad-CAM &middot; MATLAB</span>
@@ -4180,7 +4427,7 @@
                   <span class="pj-metric-pill">Peer-reviewed &middot; ICCET</span>
                 </div>
               </div>
-              <a href="https://github.com/Urvish-Kosta" target="_blank" rel="noopener" class="pj-gh" onclick="event.stopPropagation()">
+              <a href="https://github.com/Urvish-Kosta/fruit-quality-detection" target="_blank" rel="noopener" class="pj-gh" onclick="event.stopPropagation()">
                 GitHub <svg viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
               </a>
               <div class="pj-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
@@ -4269,17 +4516,283 @@
               </div>
             </div>
           </div>
+          <!-- ── Project 6: Smart Blind Stick ── -->
+          <div class="pj-card reveal reveal-d1" id="pj2" tabindex="0" role="button" aria-expanded="false"
+               style="--pj-color:#8B5CF6;--pj-bg:rgba(139,92,246,.07)">
+            <div class="pj-header">
+              <span class="pj-num">06</span>
+              <div class="pj-header-mid">
+                <div class="pj-title-row">
+                  <span class="pj-htitle">Smart Blind Stick &mdash; AI Vision Assistant</span>
+                  <span class="pj-badge">AI &middot; Edge ML</span>
+                  <span class="pj-status pj-status--done" data-i18n-de="Abgeschlossen">Completed</span>
+                </div>
+                <div class="pj-meta-row">
+                  <span class="pj-cat">BERT &middot; CLIP &middot; ViLT &middot; Raspberry Pi-4</span>
+                  <span class="pj-year">2022</span>
+                  <span class="pj-metric-pill">3 AI models fused on edge</span>
+                </div>
+              </div>
+              <span class="pj-norepo" data-i18n-de="Kein &ouml;ffentliches Repo">No public repo</span>
+              <div class="pj-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="pj-body">
+              <div class="pj-body-inner">
+                <div class="pj-content">
+                  <div class="pj-story">
+                    <div class="pj-story-block">
+                      <span class="pj-story-label" data-i18n-de="&#9888; Die Herausforderung">&#9888; The Challenge</span>
+                      <p class="pj-story-text" data-i18n-de="Drei gro&szlig;e KI-Modelle &lt;strong&gt;gleichzeitig auf einem Raspberry Pi-4&lt;/strong&gt; laufen zu lassen &mdash; einem Ger&auml;t ohne GPU &mdash; und dabei Reaktionszeiten zu halten, die schnell genug sind, um jemandem tats&auml;chlich in Echtzeit bei der Navigation zu helfen. Speicher, Latenz und Modellkoordination waren allesamt kritische Engp&auml;sse.">
+                        Running <strong>three large AI models simultaneously on a Raspberry Pi-4</strong> &mdash; a device with no GPU &mdash; while maintaining response times fast enough to actually help someone navigate in real time. Memory, latency, and model coordination were all critical bottlenecks.
+                      </p>
+                    </div>
+                    <div class="pj-story-block">
+                      <span class="pj-story-label" data-i18n-de="&#128295; Was ich gebaut habe">&#128295; What I Built</span>
+                      <p class="pj-story-text" data-i18n-de="&lt;strong&gt;CLIP&lt;/strong&gt; f&uuml;r Echtzeit-Bildbeschreibung (Szenenverst&auml;ndnis), &lt;strong&gt;BERT&lt;/strong&gt; f&uuml;r die Sprachverarbeitung von Umgebungsbeschreibungen und &lt;strong&gt;ViLT&lt;/strong&gt; f&uuml;r visuelle Frage-Antwort-Funktionen integriert, damit der Nutzer gezielte Fragen zu seiner Umgebung stellen kann. Alle drei Modelle wurden optimiert, quantisiert und so orchestriert, dass sie auf &lt;strong&gt;reiner CPU-Embedded-Hardware&lt;/strong&gt; mit Audio-Ausgabe laufen.">
+                        Integrated <strong>CLIP</strong> for real-time image captioning (scene understanding), <strong>BERT</strong> for natural language processing of environment descriptions, and <strong>ViLT</strong> for visual question answering so the user can ask specific questions about their surroundings. All three models were optimised, quantised, and orchestrated to run on <strong>CPU-only embedded hardware</strong> with audio output feedback.
+                      </p>
+                    </div>
+                    <div class="pj-outcome">
+                      <span class="pj-outcome-label" data-i18n-de="&#128200; Wirkung">&#128200; Impact</span>
+                      <div class="pj-outcome-items">
+                        <div class="pj-outcome-item">
+                          <span class="pj-outcome-val">3×</span>
+                          <span class="pj-outcome-desc" data-i18n-de="hochmoderne KI-Modelle, die auf einem einzigen eingebetteten Ger&auml;t laufen">state-of-the-art AI models running on a single embedded device</span>
+                        </div>
+                        <div class="pj-outcome-item">
+                          <span class="pj-outcome-val">Real</span>
+                          <span class="pj-outcome-desc" data-i18n-de="assistive Technologie f&uuml;r sehbehinderte Nutzer, keine Simulation">assistive technology for visually impaired users, not a simulation</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pj-repro"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.2"/></svg><span data-i18n-de="&lt;strong&gt;Reproduzierbarkeit:&lt;/strong&gt; Validiert an einer kleinen Anzahl von Innenraum-Testszenarien, kein formaler Benchmark-Datensatz. Reale Lichtverh&auml;ltnisse und Au&szlig;enbedingungen wurden nicht systematisch getestet."><strong>Reproducibility:</strong> Validated on a small set of indoor test scenarios, not a formal benchmark dataset. Real-world lighting and outdoor conditions were not systematically tested.</span></div>
+                    <div class="pj-tags-row">
+                      <span class="pj-tag">BERT</span><span class="pj-tag">CLIP</span><span class="pj-tag">ViLT</span>
+                      <span class="pj-tag">TensorFlow</span><span class="pj-tag">RPi-4</span>
+                    </div>
+                    <div class="pj-final"><span class="pj-final-label" data-i18n-de="Abschließender Gedanke">Final thought</span><span class="pj-final-text" data-i18n-de="Drei State-of-the-Art-Modelle, null GPU, echte assistive Wirkung &mdash; Beschr&auml;nkungen erzwingen das beste Engineering.">Three SOTA models, zero GPU, real assistive impact &mdash; constraints force the best engineering.</span></div>
+                  </div>
+                  <div class="pj-visual"><canvas id="cvBlind"></canvas></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Project 7: IIoT LoRa Gateway ── -->
+          <div class="pj-card reveal reveal-d2" id="pj3" tabindex="0" role="button" aria-expanded="false"
+               style="--pj-color:#00C4FF;--pj-bg:rgba(0,196,255,.07)">
+            <div class="pj-header">
+              <span class="pj-num">07</span>
+              <div class="pj-header-mid">
+                <div class="pj-title-row">
+                  <span class="pj-htitle">IIoT Gateway Data Acquisition System</span>
+                  <span class="pj-badge">IoT &middot; LoRa</span>
+                  <span class="pj-status pj-status--done" data-i18n-de="Abgeschlossen">Completed</span>
+                </div>
+                <div class="pj-meta-row">
+                  <span class="pj-cat">LoRa &middot; Arduino &middot; Linux &middot; Cadence</span>
+                  <span class="pj-year">2021</span>
+                  <span class="pj-metric-pill">35% efficiency gain</span>
+                </div>
+              </div>
+              <span class="pj-norepo" data-i18n-de="Kein &ouml;ffentliches Repo">No public repo</span>
+              <div class="pj-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="pj-body">
+              <div class="pj-body-inner">
+                <div class="pj-content">
+                  <div class="pj-story">
+                    <div class="pj-story-block">
+                      <span class="pj-story-label" data-i18n-de="&#9888; Die Herausforderung">&#9888; The Challenge</span>
+                      <p class="pj-story-text" data-i18n-de="Industrielle Umgebungen sind elektrisch verrauscht, physisch weitl&auml;ufig und infrastrukturarm. &lt;strong&gt;Zuverl&auml;ssige Sensordaten &uuml;ber hunderte Meter&lt;/strong&gt; ohne WLAN-, Mobilfunk- oder Kabelinfrastruktur zu erhalten, erfordert einen grundlegend anderen Funkansatz &mdash; LoRas Chirp-Spread-Spectrum-Verfahren.">
+                        Industrial environments are electrically noisy, physically large, and infrastructure-poor. Getting <strong>reliable sensor data across hundreds of metres</strong> without WiFi, cellular, or cable infrastructure requires a fundamentally different radio approach &mdash; LoRa&rsquo;s chirp spread spectrum.
+                      </p>
+                    </div>
+                    <div class="pj-story-block">
+                      <span class="pj-story-label" data-i18n-de="&#128295; Was ich gebaut habe">&#128295; What I Built</span>
+                      <p class="pj-story-text" data-i18n-de="Eine verteilte Datenerfassungsarchitektur entworfen, bei der mehrere Sensorknoten &uuml;ber &lt;strong&gt;LoRa-Funk&lt;/strong&gt; mit einem zentralen Gateway kommunizieren. Analytische Pipelines zur Verarbeitung von Sensor-Streamingdaten gebaut, &lt;strong&gt;Anomalieerkennungsmodelle&lt;/strong&gt; (Autoencoder, Isolation Forest) in angepasste Linux-Kernel integriert und Echtzeit-Dashboards f&uuml;r industrielle Entscheidungen bereitgestellt.">
+                        Designed a distributed data acquisition architecture with multiple sensor nodes communicating over <strong>LoRa radio</strong> to a central gateway. Built analytical pipelines to process streaming sensor data, integrated <strong>anomaly detection models</strong> (Autoencoders, Isolation Forest) into custom Linux kernels, and exposed real-time dashboards for industrial decision-making.
+                      </p>
+                    </div>
+                    <div class="pj-outcome">
+                      <span class="pj-outcome-label" data-i18n-de="&#128200; Gemessene Ergebnisse">&#128200; Measured Outcomes</span>
+                      <div class="pj-outcome-items">
+                        <div class="pj-outcome-item">
+                          <span class="pj-outcome-val">35%</span>
+                          <span class="pj-outcome-desc" data-i18n-de="Verbesserung der Daten&uuml;bertragungseffizienz">improvement in data transmission efficiency</span>
+                        </div>
+                        <div class="pj-outcome-item">
+                          <span class="pj-outcome-val">20%</span>
+                          <span class="pj-outcome-desc" data-i18n-de="Reduzierung von Systemschwachstellen durch sichere Protokolle">reduction in system vulnerabilities via secure protocols</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pj-repro"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.2"/></svg><span data-i18n-de="&lt;strong&gt;Reproduzierbarkeit:&lt;/strong&gt; Effizienzgewinn gegen eine einzelne fr&uuml;here Baseline-Konfiguration gemessen, vor Ort an einem einzigen industriellen Testort &mdash; noch nicht &uuml;ber mehrere Einsatzorte hinweg validiert."><strong>Reproducibility:</strong> Efficiency gain measured against a single prior baseline configuration, on-site at one industrial test location &mdash; not yet validated across multiple deployment sites.</span></div>
+                    <div class="pj-tags-row">
+                      <span class="pj-tag">LoRa</span><span class="pj-tag">Arduino Mega</span>
+                      <span class="pj-tag">Linux Kernel</span><span class="pj-tag">Cadence</span><span class="pj-tag">Autoencoder</span>
+                    </div>
+                    <div class="pj-final"><span class="pj-final-label" data-i18n-de="Abschließender Gedanke">Final thought</span><span class="pj-final-text" data-i18n-de="Verteilte Systeme versagen im Feld, nicht im Labor &mdash; das hat mich gelehrt, von Anfang an f&uuml;r St&ouml;rrauschen zu entwerfen.">Distributed systems fail in the field, not the lab &mdash; this taught me to design for noise from day one.</span></div>
+                  </div>
+                  <div class="pj-visual"><canvas id="cvLoRa"></canvas></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ── Project 08: Campus Locus &mdash; Location-Aware Campus Portal ── -->
+          <div class="pj-card reveal reveal-d3" id="pjCampus" tabindex="0" role="button" aria-expanded="false"
+               style="--pj-color:#10B981;--pj-bg:rgba(16,185,129,.07)">
+            <div class="pj-header">
+              <span class="pj-num">08</span>
+              <div class="pj-header-mid">
+                <div class="pj-title-row">
+                  <span class="pj-htitle">Campus Locus &mdash; Location-Aware Campus Portal</span>
+                  <span class="pj-badge">Software &middot; Systems</span>
+                  <span class="pj-status pj-status--done" data-i18n-de="Abgeschlossen">Completed</span>
+                </div>
+                <div class="pj-meta-row">
+                  <span class="pj-cat">Flask &middot; SQLite &middot; Leaflet &middot; PWA</span>
+                  <span class="pj-year">2026</span>
+                  <span class="pj-metric-pill">captive portal + wayfinding</span>
+                </div>
+              </div>
+              <a href="https://github.com/Urvish-Kosta/campus-locus" target="_blank" rel="noopener" class="pj-gh" onclick="event.stopPropagation()">
+                GitHub <svg viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              </a>
+              <div class="pj-chevron"><svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="pj-body">
+              <div class="pj-body-inner">
+                <div class="pj-content">
+                  <div class="pj-story">
+                    <div class="pj-story-block">
+                      <span class="pj-story-label" data-i18n-de="&#9888; Die Herausforderung">&#9888; The Challenge</span>
+                      <p class="pj-story-text" data-i18n-de="Ein Besucher im Gast-WLAN hat genau einen garantierten Moment Aufmerksamkeit: die Captive-Portal-Seite, die sich von selbst &ouml;ffnet. Solche Browser sind eingeschr&auml;nkt, oft quasi offline und unnachgiebig &mdash; alles N&uuml;tzliche muss auf diese eine Seite passen und sauber degradieren, wenn der Browser blockiert.">
+                        A visitor on campus guest Wi-Fi has exactly one guaranteed moment of attention: the captive-portal page that opens itself. Captive-portal browsers are restricted, often offline-ish, and unforgiving &mdash; so everything useful has to fit in that one page, and degrade gracefully when the browser refuses.
+                      </p>
+                    </div>
+                    <div class="pj-story-block">
+                      <span class="pj-story-label" data-i18n-de="&#128295; Was ich gebaut habe">&#128295; What I Built</span>
+                      <p class="pj-story-text" data-i18n-de="Ein einzelner Flask-Prozess liefert Portalseite und JSON-API, gest&uuml;tzt auf SQLite. Die Seite tr&auml;gt eine Leaflet-Campuskarte, ein Event-Board mit laufenden Veranstaltungen und Gehwegrouten per <strong>Dijkstra &uuml;ber einen gewichteten Campus-Graphen</strong>, auf der Karte gezeichnet mit Distanzanzeige. Opt-in-Benachrichtigungen nutzen Notifications API und Service Worker, mit In-Page-Fallback f&uuml;r eingeschr&auml;nkte Browser; derselbe Service Worker macht die Seite als PWA installierbar. Kein Build-Schritt im Frontend.">
+                        A single Flask process serving both the portal page and a JSON API, backed by SQLite. The page carries a live Leaflet campus map, an event board that highlights what is running now, and one-tap walking directions computed with <strong>Dijkstra over a weighted campus graph</strong> and drawn on the map with a distance readout. Opt-in start-of-event alerts use the Notifications API and a service worker, with an in-page fallback for restricted browsers; the same service worker makes it installable as a PWA. No build step on the frontend.
+                      </p>
+                    </div>
+                    <div class="pj-outcome">
+                      <span class="pj-outcome-label" data-i18n-de="&#128200; Gemessene Ergebnisse">&#128200; Measured Outcomes</span>
+                      <div class="pj-outcome-items">
+                        <div class="pj-outcome-item">
+                          <span class="pj-outcome-val">1</span>
+                          <span class="pj-outcome-desc" data-i18n-de="Seite tr&auml;gt Karte, Events und Routing &mdash; keine App-Installation n&ouml;tig">page carries map, events and routing &mdash; no app install required</span>
+                        </div>
+                        <div class="pj-outcome-item">
+                          <span class="pj-outcome-val">HTTP-level</span>
+                          <span class="pj-outcome-desc" data-i18n-de="Tests &uuml;ber die API, in CI bei jedem Push">tests over the API, running in CI on every push</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pj-repro"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v3l2 1.2"/></svg><span data-i18n-de="&lt;strong&gt;Reproduzierbarkeit:&lt;/strong&gt; Das Campus-Layout ist f&uuml;r die Demo erfunden, keine Karte einer realen Institution. Das Captive-Portal-Verhalten wird &uuml;ber eine lokale Redirect-Simulation getestet, nicht gegen produktive Netzwerk-Hardware."><strong>Reproducibility:</strong> The campus layout is invented for the demo, not a map of any real institution. The captive-portal behaviour is exercised through a local redirect simulation rather than against production network hardware.</span></div>
+                    <div class="pj-tags-row">
+                      <span class="pj-tag">Python</span><span class="pj-tag">Flask</span><span class="pj-tag">SQLite</span><span class="pj-tag">Leaflet</span><span class="pj-tag">Service Worker</span><span class="pj-tag">PWA</span><span class="pj-tag">pytest</span>
+                    </div>
+                    <div class="pj-final"><span class="pj-final-label" data-i18n-de="Abschlie&szlig;ender Gedanke">Final thought</span><span class="pj-final-text" data-i18n-de="Keine Hardware &mdash; aber die Randbedingung (eine Seite, feindlicher Browser) war der interessante Teil.">Not hardware &mdash; but the constraint (one page, hostile browser) was the interesting part.</span></div>
+                  </div>
+                  <div class="pj-visual pj-visual--static"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace" role="img" aria-label="Campus map with a shortest walking route drawn from the gate to a venue">
+  <text x="0" y="12" font-size="9" fill="#10B981" letter-spacing="1.5">WAYFINDING &#183; DIJKSTRA</text>
+  <rect x="0" y="24" width="440" height="190" rx="4" fill="#0E0E12" stroke="#2A2A32"/>
+  <g stroke="#1C1C22" stroke-width="1">
+    <line x1="0" y1="70" x2="440" y2="70"/><line x1="0" y1="120" x2="440" y2="120"/><line x1="0" y1="170" x2="440" y2="170"/>
+    <line x1="110" y1="24" x2="110" y2="214"/><line x1="220" y1="24" x2="220" y2="214"/><line x1="330" y1="24" x2="330" y2="214"/>
+  </g>
+  <g fill="#1C1C22" stroke="#2A2A32">
+    <rect x="130" y="36" width="60" height="26" rx="2"/><rect x="240" y="80" width="70" height="30" rx="2"/>
+    <rect x="40" y="130" width="55" height="28" rx="2"/><rect x="345" y="140" width="66" height="34" rx="2"/>
+  </g>
+  <polyline fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+            points="40,196 110,196 110,120 220,120 220,70 330,70 330,52 378,52"/>
+  <circle cx="40" cy="196" r="5" fill="#10B981"/><text x="12" y="214" font-size="8.5" fill="#10B981">GATE</text>
+  <circle cx="378" cy="52" r="5" fill="#F59E0B"/><text x="352" y="40" font-size="8.5" fill="#F59E0B">VENUE</text>
+  <text x="230" y="204" font-size="8.5" fill="#6E6E78">shortest path over weighted campus graph &#183; 612 m</text>
+  <g font-size="9.5">
+    <text x="0" y="238" fill="#8E8E96">stack</text><text x="80" y="238" fill="#E5E5EA">Flask &#183; SQLite &#183; Leaflet &#183; service worker</text>
+    <text x="0" y="256" fill="#8E8E96">delivery</text><text x="80" y="256" fill="#E5E5EA">captive-portal landing page, installable PWA</text>
+  </g>
+  <text x="0" y="274" font-size="8" fill="#6E6E78">campus layout is invented for the demo, not a real institution</text>
+</svg></div>
+                </div>
+              </div>
+            </div>
+          </div>
 
         </div>
 
         <!-- More -->
         <div class="proj-more reveal" style="margin-top:var(--space-10)">
-          <span class="proj-more__text" data-i18n-de="// 21 Projekte insgesamt bei DRDO &middot; AMD &middot; Nirma &middot; Eigene Forschung">// 21 projects total across DRDO &middot; AMD &middot; Nirma &middot; Personal research research</span>
+          <span class="proj-more__text" data-i18n-de="// 21 Projekte insgesamt bei DRDO &middot; AMD &middot; Nirma &middot; Eigene Forschung">// 21 projects total across DRDO &middot; AMD &middot; Nirma &middot; Personal research</span>
           <a href="https://github.com/Urvish-Kosta" target="_blank" rel="noopener" class="btn-ghost">
             <span data-i18n-de="Alle auf GitHub ansehen">View all on GitHub</span>
             <svg viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </a>
         </div>
+
+        <!-- ════ EXPERIMENTAL / LAB ════ -->
+        <div class="lab-wrap" style="margin-top:var(--space-12)">
+          <div class="op-header reveal" style="margin-bottom:var(--space-4);">
+            <span class="section__eyebrow" data-i18n-de="// Labor">// Lab</span>
+            <h3 class="section__title" style="font-size:clamp(1.5rem,3vw,2rem)" data-i18n-de="Experimente &amp; offene F&auml;den.">Experiments &amp; Open Threads.</h3>
+            <p class="section__subtitle" data-i18n-de="Nicht fertig, nicht poliert, nicht als abgeschlossene Arbeit gez&auml;hlt &mdash; aber ehrlicher als so zu tun, als g&auml;be es sie nicht.">
+              Not finished, not polished, and not counted as completed work &mdash; but more honest than pretending they aren&apos;t there.
+            </p>
+          </div>
+          <div class="lab-grid">
+
+            <div class="lab-card reveal">
+              <span class="lab-card__tag lab-card__tag--rip" data-i18n-de="Forschung l&auml;uft">Research in Progress</span>
+              <span class="lab-card__title">Masked AES &amp; a cache model for rvleak</span>
+              <p class="lab-card__text" data-i18n-de="Der aktuelle Leckage-Modellsatz behandelt Schaltaktivit&auml;t und Timing, aber keine Cache-Effekte. Der n&auml;chste Schritt sind ein Cache-Modell und maskierte AES-Implementierungen als Testf&auml;lle &mdash; also die Frage, ob das Werkzeug eine Maskierung als wirksam erkennt und nicht nur ein Leck findet, das ohnehin offensichtlich ist.">
+                The current leakage model covers switching activity and timing, but not cache effects. Next step is a cache model plus masked AES implementations as test cases &mdash; i.e. whether the tool can confirm a countermeasure <em>works</em>, not just find a leak that was obvious anyway.
+              </p>
+              <div class="lab-card__meta">rvleak &middot; future work</div>
+            </div>
+
+            <div class="lab-card reveal reveal-d1">
+              <span class="lab-card__tag lab-card__tag--soon" data-i18n-de="Demn&auml;chst">Coming Soon</span>
+              <span class="lab-card__title">GPU research project (CUDA)</span>
+              <p class="lab-card__text" data-i18n-de="Richtung wird gerade abgesteckt: die Br&uuml;cke zwischen meiner Beschleuniger-Arbeit und tats&auml;chlicher GPU-Programmierung, mit Blick auf speichergebundene Kernel und Quantisierung. Noch kein Repository &mdash; bewusst.">
+                Scoping the direction: bridging my accelerator work into actual GPU programming, with an eye on memory-bound kernels and quantisation. No repository yet &mdash; deliberately.
+              </p>
+              <div class="lab-card__meta">queued &middot; no repo yet</div>
+            </div>
+
+            <div class="lab-card reveal reveal-d2">
+              <span class="lab-card__tag lab-card__tag--exp" data-i18n-de="Experimentell">Experimental</span>
+              <span class="lab-card__title">Self-updating GitHub profile</span>
+              <p class="lab-card__text" data-i18n-de="Sechs GitHub-Actions-Workflows, die t&auml;glich einen Statistik-Chip, eine generative Schaltungsgrafik und einen 3D-Beitragsgraphen neu erzeugen &mdash; ein kleiner Spielplatz f&uuml;r CI, SVG-Generierung und Automatisierung. Ein Branch, <code>feat/energize-sweep</code>, ist noch offen.">
+                Six GitHub Actions workflows regenerating a stats chip, a generative circuit graphic and a 3D contribution graph every day &mdash; a small playground for CI, SVG generation and automation. One branch, <code>feat/energize-sweep</code>, is still open.
+              </p>
+              <div class="lab-card__meta"><a href="https://github.com/Urvish-Kosta/Urvish-Kosta" target="_blank" rel="noopener" style="color:inherit">Urvish-Kosta/Urvish-Kosta</a></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ════ GITHUB ACTIVITY ════ -->
+        <div class="gh-strip reveal">
+          <div class="gh-strip__head">
+            <span data-i18n-de="// GitHub-Aktivit&auml;t">// GitHub activity</span>
+            <a href="https://github.com/Urvish-Kosta" target="_blank" rel="noopener">github.com/Urvish-Kosta</a>
+          </div>
+          <div class="gh-strip__grid">
+            <img src="https://raw.githubusercontent.com/Urvish-Kosta/Urvish-Kosta/main/assets/github-stats.svg"
+                 alt="GitHub statistics card, regenerated daily from the profile repository" loading="lazy"
+                 onerror="this.closest('.gh-strip').style.display='none'" />
+            <img src="https://raw.githubusercontent.com/Urvish-Kosta/Urvish-Kosta/main/profile-3d-contrib/profile-night-green.svg"
+                 alt="Three-dimensional GitHub contribution graph" loading="lazy"
+                 onerror="this.style.display='none'" />
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -4630,6 +5143,14 @@
                 <div class="op-tags"><span class="op-tag">FPGA</span><span class="op-tag" data-i18n-de="Hardware-Beschleunigung">Hardware Acceleration</span></div>
               </div>
             </div>
+            <div class="op-item reveal" style="--op-color:#8B5CF6">
+              <span class="op-mark">04</span>
+              <div class="op-body">
+                <span class="op-question" data-i18n-de="Wie viel Seitenkanal-Verhalten l&auml;sst sich modellieren, bevor man ein Board braucht &mdash; und wo genau bricht das Modell?">How much side-channel behaviour can be modelled before you need a board &mdash; and exactly where does the model break?</span>
+                <span class="op-note" data-i18n-de="rvleak beantwortet das teilweise f&uuml;r Timing und Schaltaktivit&auml;t. Caches, Spannungsregler und Prozessvariation bleiben offen. Die interessante Frage ist nicht &quot;ist das Modell perfekt&quot;, sondern &quot;welche Klasse von Fehlern findet es zuverl&auml;ssig, bevor Silizium existiert&quot;.">rvleak answers part of this for timing and switching activity. Caches, voltage regulators and process variation are still open. The interesting question isn&apos;t whether the model is perfect &mdash; it&apos;s which class of bugs it catches reliably before silicon exists.</span>
+                <div class="op-tags"><span class="op-tag">Side-Channel</span><span class="op-tag">Modelling</span></div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -4812,14 +5333,17 @@
             <div class="cb-left">
               <div class="cb-topbar">
                 <span class="cb-topbar-title">status.log</span>
-                <span class="cb-topbar-updated" id="cbUpdated">last updated: today</span>
+                <span class="cb-topbar-updated" id="cbUpdated" title="Verified against the GitHub repositories" data-i18n-de="zuletzt gegen die Repos gepr&uuml;ft: 2026-08-06">last verified against repos: 2026-08-06</span>
               </div>
               <div class="cb-body" id="cbBody">
                 <div class="cb-line" data-status="progress"><span class="prompt">$</span> status --current</div>
                 <div class="cb-line" data-status="progress"><span class="cb-status progress" data-i18n-de="IN ARBEIT">IN PROGRESS</span> <span data-i18n-de="M.Sc.-Studium, VLSI-Design &amp; -Test">M.Sc. coursework, VLSI Design &amp; Test</span></div>
-                <div class="cb-line" data-status="progress"><span class="cb-status progress" data-i18n-de="IN ARBEIT">IN PROGRESS</span> <a class="cb-link" href="https://github.com/Urvish-Kosta/riscv-rv32im-core" target="_blank" rel="noopener" data-i18n-de="RISC-V RV32IM Pipeline-Core, Meilenstein M4 erreicht">RISC-V RV32IM pipelined core, milestone M4 complete</a></div>
+                <div class="cb-line" data-status="progress"><span class="cb-status progress" data-i18n-de="IN ARBEIT">IN PROGRESS</span> <a class="cb-link" href="https://github.com/Urvish-Kosta/riscv-rv32im-core" target="_blank" rel="noopener" data-i18n-de="RISC-V RV32IM Pipeline-Core, Meilenstein M7 erreicht (Lockstep, gshare, Perf-Z&auml;hler)">RISC-V RV32IM pipelined core, milestone M7 complete (lockstep, gshare, perf counters)</a></div>
                 <div class="cb-line" data-status="done"><span class="cb-status done" data-i18n-de="FERTIG">DONE</span> <a class="cb-link" href="#" onclick="return false;" data-i18n-de="Portfolio-Neugestaltung, Datenblatt-&Auml;sthetik v2">Portfolio rebuild, datasheet aesthetic v2</a></div>
+                <div class="cb-line" data-status="done"><span class="cb-status done" data-i18n-de="FERTIG">DONE</span> <a class="cb-link" href="https://github.com/Urvish-Kosta/rvleak" target="_blank" rel="noopener" data-i18n-de="rvleak v0.1 &mdash; Leckage-Zuordnung pro Instruktion, ver&ouml;ffentlicht">rvleak v0.1 &mdash; per-instruction leakage attribution, released</a></div>
+                <div class="cb-line" data-status="done"><span class="cb-status done" data-i18n-de="FERTIG">DONE</span> <a class="cb-link" href="https://github.com/Urvish-Kosta/atpg-toolkit" target="_blank" rel="noopener" data-i18n-de="atpg-toolkit &mdash; volle ISCAS-85-Suite validiert">atpg-toolkit &mdash; full ISCAS-85 suite validated</a></div>
                 <div class="cb-line" data-status="queued"><span class="cb-status queued" data-i18n-de="GEPLANT">QUEUED</span> <span data-i18n-de="GPU-Forschungsprojekt, CUDA (Richtung in Kl&auml;rung)">GPU research project, CUDA (scoping the direction)</span></div>
+                <div class="cb-line" data-status="queued"><span class="cb-status queued" data-i18n-de="GEPLANT">QUEUED</span> <span data-i18n-de="rvleak: maskierte AES-Implementierungen und ein Cache-Modell">rvleak: masked AES implementations and a cache model</span></div>
                 <div class="cb-line"><span class="prompt">$</span> <span class="cb-cursor"></span></div>
               </div>
               <div class="cb-filter-row">
@@ -5350,7 +5874,7 @@
               <div class="sc-slide-text" data-slide="5" style="--sc-color:#EC4899">
                 <span class="sc-chapter" data-i18n-de="2026 &middot; Chemnitz">2026 &middot; Chemnitz</span>
                 <h3 class="sc-headline" data-i18n-de="Ein neues Land, ein neues Kapitel.">A new country, a new chapter.</h3>
-                <p class="sc-body" data-i18n-de="Jetzt in Deutschland, die Sprache lernend, einen zweiten Master verfolgend und noch immer demselben nachjagend, das mich &uuml;berhaupt hierher gebracht hat &mdash; <strong>der Neugier, wie die Dinge funktionieren.</strong>">Now in Germany, learning the language, pursuing a second master's, and still chasing the same thing that got me here in the first place &mdash; <strong>curiosity about how things work.</strong></p>
+                <p class="sc-body" data-i18n-de="Jetzt in Deutschland: die Sprache lernen, ein zweiter Master &mdash; und zum ersten Mal alles &ouml;ffentlich bauen. 2026 wurden daraus ein RV32IM-Core, ein Seitenkanal-Analysewerkzeug und ein ATPG-Toolkit, alle auf GitHub, alle mit offengelegter Verifikation. Noch immer dasselbe, das mich hierher gebracht hat &mdash; <strong>die Neugier, wie die Dinge funktionieren.</strong>">Now in Germany: learning the language, a second master&apos;s &mdash; and, for the first time, building everything in the open. 2026 turned that into an RV32IM core, a side-channel analysis tool and an ATPG toolkit, all on GitHub, all with the verification shown rather than claimed. Still chasing the same thing that got me here &mdash; <strong>curiosity about how things work.</strong></p>
               </div>
 
             </div>
