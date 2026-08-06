@@ -1846,26 +1846,6 @@
     .skills-note b { color:#10B981; font-weight:400; }
     @media(max-width:768px){ .skills-group { grid-template-columns: 1fr; gap: var(--space-2); } }
 
-    /* ── GitHub activity strip (self-hosted SVGs from the profile repo) ── */
-    .gh-strip { margin-top: var(--space-10); }
-    .gh-strip__head {
-      display:flex; align-items:baseline; gap: var(--space-3);
-      font-family: var(--font-mono); font-size: 10px; letter-spacing:.1em;
-      text-transform: uppercase; color: var(--text-secondary);
-      margin-bottom: var(--space-4);
-    }
-    .gh-strip__head a { color: var(--accent-blue, #4A7CF7); text-decoration: none; }
-    .gh-strip__head a:hover { text-decoration: underline; }
-    .gh-strip__grid {
-      display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.35fr);
-      gap: var(--space-5); align-items: center;
-    }
-    .gh-strip__grid img {
-      width: 100%; height: auto; display: block; border-radius: 4px;
-      border: 1px solid var(--border-subtle); background: var(--bg-elevated);
-    }
-    @media(max-width: 768px){ .gh-strip__grid { grid-template-columns: 1fr; } }
-
     /* ── Experimental / Lab section ── */
     .lab-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -4777,21 +4757,6 @@
           </div>
         </div>
 
-        <!-- ════ GITHUB ACTIVITY ════ -->
-        <div class="gh-strip reveal">
-          <div class="gh-strip__head">
-            <span data-i18n-de="// GitHub-Aktivit&auml;t">// GitHub activity</span>
-            <a href="https://github.com/Urvish-Kosta" target="_blank" rel="noopener">github.com/Urvish-Kosta</a>
-          </div>
-          <div class="gh-strip__grid">
-            <img src="https://raw.githubusercontent.com/Urvish-Kosta/Urvish-Kosta/main/assets/github-stats.svg"
-                 alt="GitHub statistics card, regenerated daily from the profile repository" loading="lazy"
-                 onerror="this.closest('.gh-strip').style.display='none'" />
-            <img src="https://raw.githubusercontent.com/Urvish-Kosta/Urvish-Kosta/main/profile-3d-contrib/profile-night-green.svg"
-                 alt="Three-dimensional GitHub contribution graph" loading="lazy"
-                 onerror="this.style.display='none'" />
-          </div>
-        </div>
 
       </div>
     </section>
