@@ -1,4 +1,4 @@
-# Urvish Kosta — Portfolio
+# Urvish Kosta - Portfolio
 
 Personal engineering portfolio. Embedded Systems & Digital Design Engineer (FPGA/SoC, hardware security, applied ML).
 
